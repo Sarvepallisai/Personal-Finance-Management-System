@@ -193,3 +193,11 @@ LANGUAGE_COOKIE_SAMESITE = "Lax"
 if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
     DATABASES["default"].setdefault("OPTIONS", {}).update({"transaction_mode": "IMMEDIATE", "timeout": 20})
 # <<< PFMS PAYMENTS <<<
+
+
+# >>> PFMS REMINDERS (managed block) >>>
+if "reminders.middleware.LazyReminderMiddleware" not in MIDDLEWARE:
+    MIDDLEWARE.append("reminders.middleware.LazyReminderMiddleware")
+if "reminders.context.bell" not in TEMPLATES[0]["OPTIONS"]["context_processors"]:
+    TEMPLATES[0]["OPTIONS"]["context_processors"].append("reminders.context.bell")
+# <<< PFMS REMINDERS <<<

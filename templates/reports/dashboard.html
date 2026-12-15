@@ -1,0 +1,114 @@
+{% extends "base_app.html" %}{% load i18n static pf_extras %}
+{% block title %}{% trans "Home" %}{% endblock %}
+{% block content %}
+<div class="pf-page-head">
+  <div><h1 class="pf-h1">{{ greeting }}, {{ user.first_name|default:user.username }}</h1>
+  <p class="pf-muted pf-mb0">{% trans "Here is your payment plan for the month." %}</p></div>
+  <a class="btn pf-btn pf-btn-primary pf-btn-inline" href="{% url 'payments:commitment_new' %}"><i class="bi bi-plus-lg"></i> {% trans "Add payment" %}</a>
+</div>
+
+<div class="pf-monthnav pf-mb">
+  <a class="pf-icon-btn" href="?month={{ prev_month }}" aria-label="{% trans 'Previous month' %}"><i class="bi bi-chevron-left"></i></a>
+  <strong>{{ month_date|date:"F Y" }}</strong>
+  <a class="pf-icon-btn" href="?month={{ next_month }}" aria-label="{% trans 'Next month' %}"><i class="bi bi-chevron-right"></i></a>
+  {% if not is_current %}<a class="pf-link-soft" href="{% url 'reports:dashboard' %}">{% trans "This month" %}</a>{% endif %}
+</div>
+
+<div class="pf-stats5">
+  <div class="pf-card pf-stat"><span>{% trans "Total scheduled" %}</span><strong>{{ data.tt.totals.scheduled|inr }}</strong>
+    {% if data.tt.totals.estimated %}<em>{% blocktrans with e=data.tt.totals.estimated|inr %}includes {{ e }} estimated{% endblocktrans %}</em>{% endif %}</div>
+  <div class="pf-card pf-stat"><span>{% trans "Confirmed paid" %}</span><strong class="pf-green">{{ data.tt.totals.paid|inr }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Remaining to confirm" %}</span><strong>{{ data.tt.totals.remaining|inr }}</strong>
+    {% if data.tt.totals.unknown_count %}<em>{% blocktrans with n=data.tt.totals.unknown_count %}+ {{ n }} bill(s) with amount to be confirmed{% endblocktrans %}</em>{% endif %}</div>
+  <div class="pf-card pf-stat"><span>{% trans "Payments needing attention" %}</span><strong class="{% if attention_count %}pf-red{% endif %}">{{ attention_count }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Next payment" %}</span>
+    {% if next_payment %}<strong class="pf-stat-sm">{{ next_payment.title_snapshot }}</strong>
+      <em>{{ next_payment.due_date|date:"j M Y" }} · {% if next_payment.expected_amount is None %}{% trans "Amount to be confirmed" %}{% else %}{{ next_payment.remaining|inr }}{% endif %}</em>
+    {% else %}<strong class="pf-stat-sm">—</strong>{% endif %}</div>
+</div>
+
+<div class="pf-charts">
+  <section class="pf-card pf-chart-card" aria-labelledby="tl-title">
+    <h2 id="tl-title" class="pf-h2">{% trans "Payment timeline" %}</h2>
+    {% if data.chart.days %}
+    <div class="pf-filters" role="group" aria-label="{% trans 'Show' %}">
+      <button type="button" class="pf-chip active" data-filter="paid" aria-pressed="true"><span class="pf-swatch s-green"></span>{% trans "Paid" %}</button>
+      <button type="button" class="pf-chip active" data-filter="needs" aria-pressed="true"><span class="pf-swatch s-red"></span>{% trans "Needs confirmation" %}</button>
+      <button type="button" class="pf-chip active" data-filter="upcoming" aria-pressed="true"><span class="pf-swatch s-amber"></span>{% trans "Upcoming" %}</button>
+    </div>
+    <div class="pf-chart-box"><canvas id="pf-timeline" role="img" aria-label="{% trans 'Payment timeline' %}"></canvas></div>
+    <p id="pf-chart-fallback" class="pf-muted" hidden>{% trans "Chart could not be loaded. The details below show the same information." %}</p>
+    <div class="pf-dates" role="group" aria-label="{% trans 'Choose a date' %}">
+      <button type="button" class="pf-chip active" data-date="all" aria-pressed="true">{% trans "All dates" %}</button>
+      {% for d in data.chart.days %}<button type="button" class="pf-chip" data-date="{{ d.date }}" aria-pressed="false">{{ d.label }}</button>{% endfor %}
+    </div>
+    <h3 class="pf-h3">{% trans "Exact amounts and details" %}</h3>
+    <div class="pf-details">
+      {% for g in data.tt.groups %}
+      <section data-group="{{ g.date|date:'Y-m-d' }}" class="pf-detail-group">
+        <div class="pf-daygroup-head"><h4 class="pf-h4">{{ g.date|date:"l, j F" }}</h4><strong>{{ g.scheduled|inr }}</strong></div>
+        <div class="pf-list">{% for o in g.items %}<div class="pf-detail-item" data-buckets="{{ o.buckets }}">{% include "payments/_occurrence_row.html" with o=o show_seq=True %}</div>{% endfor %}</div>
+      </section>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="pf-empty"><i class="bi bi-bar-chart" aria-hidden="true"></i><p class="pf-muted">{% trans "No payments are scheduled for this month." %}</p></div>
+    {% endif %}
+  </section>
+
+  <section class="pf-card pf-chart-card" aria-labelledby="bd-title">
+    <h2 id="bd-title" class="pf-h2">{% trans "Payment breakdown" %}</h2>
+    {% if data.categories %}
+    <div class="pf-doughnut-box"><canvas id="pf-doughnut" role="img" aria-label="{% trans 'Payment breakdown' %}"></canvas></div>
+    <ul class="pf-cats">
+      {% for c in data.categories %}
+      <li class="pf-cat" data-cat-index="{{ forloop.counter0 }}" tabindex="0">
+        <span class="pf-row-icon" style="background: {{ c.color }}; color: {{ c.text }}"><i class="bi bi-{{ c.icon }}" aria-hidden="true"></i></span>
+        <span class="pf-cat-main"><strong>{{ c.name }}</strong>
+          <span class="pf-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ c.paid_percent }}"><span style="width: {{ c.paid_percent }}%"></span></span>
+          <small>{% blocktrans with p=c.paid|inr %}{{ p }} paid{% endblocktrans %}</small></span>
+        <span class="pf-cat-nums"><strong>{{ c.amount|inr }}</strong><small>{% if c.percent == 0 %}&lt;1{% else %}{{ c.percent }}{% endif %}%</small></span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="pf-cat-total"><span>{% trans "Monthly total" %}</span><strong>{{ data.total|inr }}</strong></div>
+    {% else %}
+    <div class="pf-empty"><i class="bi bi-pie-chart" aria-hidden="true"></i><p class="pf-muted">{% trans "No payments are scheduled for this month." %}</p></div>
+    {% endif %}
+  </section>
+</div>
+
+<section class="pf-section">
+  <h2 class="pf-h2">{% trans "Needs your confirmation" %}</h2>
+  {% if attention %}
+  <div class="pf-card pf-list">{% for o in attention %}{% include "payments/_occurrence_row.html" with o=o %}{% endfor %}</div>
+  {% if attention_count > 5 %}<p class="pf-muted"><a class="pf-link" href="{% url 'payments:commitment_list' %}">{% trans "Payments" %}</a></p>{% endif %}
+  {% else %}<div class="pf-card pf-empty"><p class="pf-muted pf-mb0">{% trans "Nothing needs your attention right now." %}</p></div>{% endif %}
+</section>
+
+{% if popup_items %}
+<dialog id="pf-popup" class="pf-dialog" data-ids="{{ popup_ids }}" aria-labelledby="pf-popup-title">
+  <h2 id="pf-popup-title" class="pf-h2">{% trans "Did you make these payments?" %}</h2>
+  {% for o in popup_items %}
+  <div class="pf-popup-item">
+    <div><strong>{{ o.title_snapshot }}</strong>
+      <div class="pf-row-sub">{{ o.due_date|date:"j M Y" }} {% include "payments/_status_badge.html" with status=o.status %}</div>
+      <div class="pf-amount">{% if o.expected_amount is None %}{% trans "Amount to be confirmed" %}{% else %}{{ o.remaining|inr }}{% endif %}</div></div>
+    <form method="post" action="{% url 'reminders:snooze' o.pk %}" class="pf-popup-actions">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <a class="btn pf-btn pf-btn-primary pf-btn-inline" href="{% url 'payments:occurrence_detail' o.pk %}">{% trans "Confirm now" %}</a>
+      <button type="submit" name="when" value="1h" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Remind me in 1 hour" %}</button>
+      <button type="submit" name="when" value="tomorrow" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Remind me tomorrow" %}</button>
+    </form>
+  </div>
+  {% endfor %}
+  <button type="button" class="btn pf-btn pf-btn-secondary" data-close>{% trans "Close" %}</button>
+</dialog>
+{% endif %}
+
+{{ data.chart|json_script:"pf-chart-data" }}
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+<script src="{% static 'js/dashboard.js' %}" defer></script>
+{% endblock %}

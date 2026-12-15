@@ -1,0 +1,24 @@
+{% extends "base_app.html" %}{% load i18n %}
+{% block title %}{% trans "Notifications" %}{% endblock %}
+{% block content %}
+<div class="pf-page-head"><h1 class="pf-h1">{% trans "Notifications" %}</h1>
+  <form method="post" action="{% url 'reminders:notifications_read_all' %}">{% csrf_token %}<button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Mark all as read" %}</button></form></div>
+{% if page.object_list %}
+<div class="pf-card pf-list">
+  {% for n in page %}
+  <form method="post" action="{% url 'reminders:notification_open' n.pk %}">{% csrf_token %}
+    <button type="submit" class="pf-row pf-note-row{% if not n.read_at %} unread{% endif %}">
+      <span class="pf-row-icon"><i class="bi bi-bell{% if not n.read_at %}-fill{% endif %}" aria-hidden="true"></i></span>
+      <span class="pf-row-main"><span class="pf-row-title">{{ n.title }}</span><span class="pf-row-sub">{{ n.message }}</span></span>
+      <span class="pf-muted">{{ n.created_at|date:"j M, g:i A" }}</span>
+    </button>
+  </form>
+  {% endfor %}
+</div>
+{% if page.has_other_pages %}<div class="pf-actions pf-section">
+  {% if page.has_previous %}<a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="?page={{ page.previous_page_number }}">‹</a>{% endif %}
+  <span class="pf-muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="?page={{ page.next_page_number }}">›</a>{% endif %}
+</div>{% endif %}
+{% else %}<div class="pf-card pf-empty"><i class="bi bi-bell" aria-hidden="true"></i><p class="pf-muted pf-mb0">{% trans "No notifications yet." %}</p></div>{% endif %}
+{% endblock %}

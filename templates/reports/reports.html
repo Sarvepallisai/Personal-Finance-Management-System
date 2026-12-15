@@ -1,0 +1,89 @@
+{% extends "base_app.html" %}{% load i18n pf_extras %}
+{% block title %}{% trans "Reports" %}{% endblock %}
+{% block content %}
+<div class="pf-page-head">
+  <h1 class="pf-h1">{% trans "Reports" %}</h1>
+  {% if view == "summary" or view == "history" %}
+  <div class="pf-monthnav">
+    <a class="pf-icon-btn" href="?view={{ view }}&month={{ prev_month }}" aria-label="{% trans 'Previous month' %}"><i class="bi bi-chevron-left"></i></a>
+    <strong>{{ month_date|date:"F Y" }}</strong>
+    <a class="pf-icon-btn" href="?view={{ view }}&month={{ next_month }}" aria-label="{% trans 'Next month' %}"><i class="bi bi-chevron-right"></i></a>
+    {% if not is_current %}<a class="pf-link-soft" href="?view={{ view }}">{% trans "This month" %}</a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+<nav class="pf-chips pf-chips-top" aria-label="{% trans 'Reports' %}">
+  <a class="pf-chip{% if view == 'summary' %} active{% endif %}" href="?view=summary">{% trans "Summary" %}</a>
+  <a class="pf-chip{% if view == 'history' %} active{% endif %}" href="?view=history">{% trans "Confirmed payments" %}</a>
+  <a class="pf-chip{% if view == 'forecast' %} active{% endif %}" href="?view=forecast">{% trans "Forecast" %}</a>
+  <a class="pf-chip{% if view == 'loans' %} active{% endif %}" href="?view=loans">{% trans "Loan progress" %}</a>
+</nav>
+
+{% if view == "summary" %}
+<div class="pf-stats">
+  <div class="pf-card pf-stat"><span>{% trans "Total scheduled" %}</span><strong>{{ data.tt.totals.scheduled|inr }}</strong>{% if data.tt.totals.estimated %}<em>{% blocktrans with e=data.tt.totals.estimated|inr %}includes {{ e }} estimated{% endblocktrans %}</em>{% endif %}</div>
+  <div class="pf-card pf-stat"><span>{% trans "Confirmed paid" %}</span><strong class="pf-green">{{ data.tt.totals.paid|inr }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Remaining to confirm" %}</span><strong>{{ data.tt.totals.remaining|inr }}</strong>{% if data.tt.totals.unknown_count %}<em>{% blocktrans with n=data.tt.totals.unknown_count %}+ {{ n }} bill(s) with amount to be confirmed{% endblocktrans %}</em>{% endif %}</div>
+</div>
+
+<section class="pf-section"><h2 class="pf-h2">{% trans "Date-wise payments" %}</h2>
+  {% if data.tt.groups %}
+  <div class="pf-card table-responsive"><table class="pf-table">
+    <thead><tr><th>{% trans "Date" %}</th><th>{% trans "Payments" %}</th><th class="n">{% trans "Scheduled" %}</th><th class="n">{% trans "Needed by date" %}</th><th class="n">{% trans "Confirmed paid" %}</th><th class="n">{% trans "Remaining" %}</th></tr></thead>
+    <tbody>{% for g in data.tt.groups %}<tr><td>{{ g.date|date:"j M Y" }}</td><td>{{ g.items|length }}</td><td class="n">{{ g.scheduled|inr }}</td><td class="n">{{ g.cumulative|inr }}</td><td class="n">{{ g.paid|inr }}</td><td class="n">{{ g.remaining|inr }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="pf-card pf-empty"><p class="pf-muted pf-mb0">{% trans "No payments are scheduled for this month." %}</p></div>{% endif %}
+</section>
+
+{% if data.categories %}
+<section class="pf-section"><h2 class="pf-h2">{% trans "Category breakdown" %}</h2>
+  <div class="pf-card table-responsive"><table class="pf-table">
+    <thead><tr><th>{% trans "Type" %}</th><th class="n">{% trans "Scheduled" %}</th><th class="n">%</th><th class="n">{% trans "Confirmed paid" %}</th></tr></thead>
+    <tbody>{% for c in data.categories %}<tr><td><i class="bi bi-{{ c.icon }}" aria-hidden="true"></i> {{ c.name }}</td><td class="n">{{ c.amount|inr }}</td><td class="n">{% if c.percent == 0 %}&lt;1{% else %}{{ c.percent }}{% endif %}%</td><td class="n">{{ c.paid|inr }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+
+{% if data.tt.previous.items %}
+<section class="pf-section"><h2 class="pf-h2">{% trans "Earlier payments not yet confirmed" %}</h2>
+  <p class="pf-muted">{% blocktrans with r=data.tt.previous.remaining_total|inr %}{{ r }} from earlier months. This is kept separate from this month's totals.{% endblocktrans %}</p>
+  <div class="pf-card pf-list">{% for o in data.tt.previous.items %}{% include "payments/_occurrence_row.html" with o=o %}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% elif view == "history" %}
+<div class="pf-card pf-stat pf-mb"><span>{% trans "Total confirmed this month" %}</span><strong class="pf-green">{{ total|inr }}</strong></div>
+{% if page.object_list %}
+<div class="pf-card table-responsive"><table class="pf-table">
+  <thead><tr><th>{% trans "Date paid" %}</th><th>{% trans "Payment" %}</th><th class="n">{% trans "Amount" %}</th><th>{% trans "Note" %}</th></tr></thead>
+  <tbody>{% for c in page %}<tr{% if c.is_reversed %} class="is-reversed"{% endif %}><td>{{ c.paid_on|date:"j M Y" }}</td>
+    <td><a class="pf-link" href="{% url 'payments:occurrence_detail' c.occurrence_id %}">{{ c.occurrence.title_snapshot }}</a>{% if c.is_reversed %} <span class="pf-badge pf-tone-grey">{% trans "Undone" %}</span>{% endif %}</td>
+    <td class="n">{{ c.amount|inr }}</td><td>{{ c.note }}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if page.has_other_pages %}<div class="pf-actions pf-section">
+  {% if page.has_previous %}<a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="?view=history&month={{ month_date|date:'Y-m' }}&page={{ page.previous_page_number }}">‹</a>{% endif %}
+  <span class="pf-muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="?view=history&month={{ month_date|date:'Y-m' }}&page={{ page.next_page_number }}">›</a>{% endif %}
+</div>{% endif %}
+{% else %}<div class="pf-card pf-empty"><p class="pf-muted pf-mb0">{% trans "No confirmed payments in this month." %}</p></div>{% endif %}
+
+{% elif view == "forecast" %}
+<nav class="pf-chips" aria-label="{% trans 'Forecast' %}">
+  <a class="pf-chip{% if months == 3 %} active{% endif %}" href="?view=forecast&months=3">{% trans "Next 3 months" %}</a>
+  <a class="pf-chip{% if months == 6 %} active{% endif %}" href="?view=forecast&months=6">{% trans "Next 6 months" %}</a>
+  <a class="pf-chip{% if months == 12 %} active{% endif %}" href="?view=forecast&months=12">{% trans "Next 12 months" %}</a>
+</nav>
+<p class="pf-muted">{% trans "Forecasts include only amounts you have entered. Bills with unknown amounts are counted but never added to totals." %}</p>
+<div class="pf-card table-responsive"><table class="pf-table">
+  <thead><tr><th>{% trans "Month" %}</th><th class="n">{% trans "Fixed or actual amount" %}</th><th class="n">{% trans "Estimated amount" %}</th><th class="n">{% trans "Total expected" %}</th><th class="n">{% trans "Bills with amount to be confirmed" %}</th><th class="n">{% trans "Confirmed paid" %}</th></tr></thead>
+  <tbody>{% for r in rows %}<tr><td><a class="pf-link" href="?view=summary&month={{ r.key }}">{{ r.month|date:"F Y" }}</a></td><td class="n">{{ r.fixed|inr }}</td><td class="n">{{ r.estimated|inr }}</td><td class="n"><strong>{{ r.total|inr }}</strong></td><td class="n">{{ r.unknown }}</td><td class="n">{{ r.paid|inr }}</td></tr>{% endfor %}</tbody>
+  <tfoot><tr><td>{% trans "Total expected" %}</td><td></td><td></td><td class="n"><strong>{{ grand_total|inr }}</strong></td><td class="n">{{ unknown_total }}</td><td></td></tr></tfoot>
+</table></div>
+
+{% else %}
+{% if loans %}
+<div class="pf-grid">{% for loan, s in loans %}{% include "loans/_loan_card.html" %}{% endfor %}</div>
+<p class="pf-muted">{% trans "Figures count scheduled installments only. They are not your outstanding loan balance." %}</p>
+{% else %}<div class="pf-card pf-empty"><i class="bi bi-bank" aria-hidden="true"></i><h2 class="pf-h2">{% trans "No loans yet" %}</h2></div>{% endif %}
+{% endif %}
+{% endblock %}

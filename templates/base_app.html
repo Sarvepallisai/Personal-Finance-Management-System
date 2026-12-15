@@ -12,9 +12,10 @@
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <link rel="stylesheet" href="{% static 'css/app_pages.css' %}">
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 </head>
 <body>
-{% with section=request.resolver_match.app_name %}
+{% with section=request.resolver_match.app_name name=request.resolver_match.url_name %}
 <div class="pf-shell">
   <aside class="pf-sidebar" aria-label="{% trans 'Main navigation' %}">
     <div class="pf-brand">
@@ -22,11 +23,11 @@
       <div><div class="pf-brand-name">PFMS</div><div class="pf-brand-tag">{% trans "Plan. Remind. Confirm." %}</div></div>
     </div>
     <nav class="pf-nav">
-      <a class="pf-nav-link{% if section == 'reports' %} active{% endif %}" href="{% url 'reports:dashboard' %}"><i class="bi bi-house-door"></i><span>{% trans "Home" %}</span></a>
+      <a class="pf-nav-link{% if name == 'dashboard' %} active{% endif %}" href="{% url 'reports:dashboard' %}"><i class="bi bi-house-door"></i><span>{% trans "Home" %}</span></a>
       <a class="pf-nav-link{% if section == 'payments' %} active{% endif %}" href="{% url 'payments:commitment_list' %}"><i class="bi bi-wallet2"></i><span>{% trans "Payments" %}</span></a>
       <a class="pf-nav-link{% if section == 'loans' %} active{% endif %}" href="{% url 'loans:loan_list' %}"><i class="bi bi-bank"></i><span>{% trans "Loans" %}</span></a>
-      <span class="pf-nav-link is-disabled" aria-disabled="true" title="{% trans 'Coming soon' %}"><i class="bi bi-bar-chart"></i><span>{% trans "Reports" %}</span></span>
-      <span class="pf-nav-link is-disabled" aria-disabled="true" title="{% trans 'Coming soon' %}"><i class="bi bi-gear"></i><span>{% trans "Settings" %}</span></span>
+      <a class="pf-nav-link{% if name == 'reports' %} active{% endif %}" href="{% url 'reports:reports' %}"><i class="bi bi-bar-chart"></i><span>{% trans "Reports" %}</span></a>
+      <a class="pf-nav-link{% if section == 'reminders' and name != 'notifications' %} active{% endif %}" href="{% url 'reminders:settings' %}"><i class="bi bi-gear"></i><span>{% trans "Settings" %}</span></a>
     </nav>
   </aside>
 
@@ -34,7 +35,18 @@
     <header class="pf-topbar">
       <div class="pf-top-brand"><span class="pf-brand-mark sm" aria-hidden="true"><i class="bi bi-calendar-check"></i></span><strong>PFMS</strong></div>
       <div class="pf-top-actions">
-        <button type="button" class="pf-icon-btn" disabled aria-label="{% trans 'Notifications (coming soon)' %}" title="{% trans 'Notifications are coming soon' %}"><i class="bi bi-bell"></i></button>
+        <details class="pf-menu pf-bell">
+          <summary class="pf-icon-btn" aria-label="{% trans 'Notifications' %}"><i class="bi bi-bell"></i>{% if pf_unread %}<span class="pf-dot">{{ pf_unread }}</span>{% endif %}</summary>
+          <div class="pf-menu-panel pf-bell-panel">
+            <div class="pf-menu-name">{% trans "Notifications" %}</div>
+            {% for n in pf_recent %}
+            <form method="post" action="{% url 'reminders:notification_open' n.pk %}">{% csrf_token %}
+              <button type="submit" class="pf-note{% if not n.read_at %} unread{% endif %}"><strong>{{ n.title }}</strong><span>{{ n.created_at|date:"j M, g:i A" }}</span></button>
+            </form>
+            {% empty %}<p class="pf-muted pf-pad">{% trans "No notifications yet." %}</p>{% endfor %}
+            <a class="pf-menu-item pf-menu-link" href="{% url 'reminders:notifications' %}">{% trans "See all" %}</a>
+          </div>
+        </details>
         <details class="pf-menu">
           <summary class="pf-avatar" aria-label="{% trans 'Account menu' %}">{{ user.first_name|default:"?"|slice:":1"|upper }}</summary>
           <div class="pf-menu-panel">
@@ -51,14 +63,15 @@
   </div>
 
   <nav class="pf-bottomnav" aria-label="{% trans 'Main navigation' %}">
-    <a class="{% if section == 'reports' %}active{% endif %}" href="{% url 'reports:dashboard' %}"><i class="bi bi-house-door"></i><span>{% trans "Home" %}</span></a>
+    <a class="{% if name == 'dashboard' %}active{% endif %}" href="{% url 'reports:dashboard' %}"><i class="bi bi-house-door"></i><span>{% trans "Home" %}</span></a>
     <a class="{% if section == 'payments' %}active{% endif %}" href="{% url 'payments:commitment_list' %}"><i class="bi bi-wallet2"></i><span>{% trans "Payments" %}</span></a>
     <a class="{% if section == 'loans' %}active{% endif %}" href="{% url 'loans:loan_list' %}"><i class="bi bi-bank"></i><span>{% trans "Loans" %}</span></a>
-    <span class="is-disabled" aria-disabled="true"><i class="bi bi-bar-chart"></i><span>{% trans "Reports" %}</span></span>
-    <span class="is-disabled" aria-disabled="true"><i class="bi bi-gear"></i><span>{% trans "Settings" %}</span></span>
+    <a class="{% if name == 'reports' %}active{% endif %}" href="{% url 'reports:reports' %}"><i class="bi bi-bar-chart"></i><span>{% trans "Reports" %}</span></a>
+    <a class="{% if section == 'reminders' and name != 'notifications' %}active{% endif %}" href="{% url 'reminders:settings' %}"><i class="bi bi-gear"></i><span>{% trans "Settings" %}</span></a>
   </nav>
 </div>
 {% endwith %}
 <script src="{% static 'js/app.js' %}" defer></script>
+{% block scripts %}{% endblock %}
 </body>
 </html>

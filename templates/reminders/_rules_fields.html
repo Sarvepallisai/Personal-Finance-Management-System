@@ -1,0 +1,12 @@
+{% load i18n %}
+{% include "accounts/_form_errors.html" %}
+{% include "accounts/_field.html" with field=form.days_before %}
+{% include "reminders/_check.html" with field=form.remind_on_due_day %}
+<div class="row g-3 mt-1">
+  <div class="col-sm-6">{% include "accounts/_field.html" with field=form.overdue_first_day %}</div>
+  <div class="col-sm-6">{% include "accounts/_field.html" with field=form.overdue_repeat_days %}</div>
+</div>
+<p class="pf-label">{% trans "Where to send reminders" %}</p>
+{% include "reminders/_check.html" with field=form.in_app %}
+{% include "reminders/_check.html" with field=form.email %}
+{% include "reminders/_check.html" with field=form.sms %}

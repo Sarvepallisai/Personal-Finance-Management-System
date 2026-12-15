@@ -1,0 +1,46 @@
+{% extends "base_app.html" %}{% load i18n %}
+{% block title %}{% trans "Settings" %}{% endblock %}
+{% block content %}
+<div class="pf-page-head"><h1 class="pf-h1">{% trans "Settings" %}</h1></div>
+
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Your profile" %}</h2>
+  <form method="post" action="{% url 'reminders:settings_profile' %}" novalidate data-once>
+    {% csrf_token %}
+    {% include "accounts/_form_errors.html" with form=profile_form %}
+    {% include "accounts/_field.html" with field=profile_form.full_name %}
+    {% include "accounts/_field.html" with field=profile_form.language %}
+    <button type="submit" class="btn pf-btn pf-btn-primary pf-btn-inline">{% trans "Save changes" %}</button>
+  </form>
+</section>
+
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Reminder rules" %}</h2>
+  <form method="post" action="{% url 'reminders:settings_reminders' %}" novalidate data-once>
+    {% csrf_token %}
+    {% include "reminders/_rules_fields.html" with form=rules_form %}
+    <button type="submit" class="btn pf-btn pf-btn-primary pf-btn-inline">{% trans "Save changes" %}</button>
+  </form>
+</section>
+
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Run reminders now" %}</h2>
+  <p class="pf-muted">{% trans "Reminders are created when you open PFMS and when you run python manage.py process_reminders. Background reminders work only while a scheduler or that command is running on this computer." %}</p>
+  <p class="pf-muted">{% trans "Local demo mode: emails are saved in the sent_emails folder, and SMS messages are written to sent_sms/sms_log.txt and printed in the server terminal." %}</p>
+  <p class="pf-muted">{% if last_run %}{% blocktrans with t=last_run.ran_at|date:"j M Y, g:i A" %}Last reminder run: {{ t }}{% endblocktrans %}{% else %}{% trans "No reminder run recorded yet." %}{% endif %}</p>
+  <form method="post" action="{% url 'reminders:process_now' %}" data-once>{% csrf_token %}<button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline"><i class="bi bi-bell"></i> {% trans "Run reminders now" %}</button></form>
+</section>
+
+<section class="pf-section">
+  <h2 class="pf-h2">{% trans "Reminders for each payment" %}</h2>
+  {% if commitments %}
+  <div class="pf-card pf-list">
+    {% for c in commitments %}
+    <a class="pf-row" href="{% url 'reminders:commitment_reminders' c.pk %}"><span class="pf-row-main"><span class="pf-row-title">{{ c.title }}</span>
+      <span class="pf-row-sub">{% if c.pk in custom %}{% trans "Custom rules" %}{% else %}{% trans "Using default rules" %}{% endif %}</span></span>
+      <span class="pf-muted">{% trans "Customize" %} <i class="bi bi-chevron-right"></i></span></a>
+    {% endfor %}
+  </div>
+  {% else %}<div class="pf-card pf-empty"><p class="pf-muted pf-mb0">{% trans "No payments yet" %}</p></div>{% endif %}
+</section>
+{% endblock %}

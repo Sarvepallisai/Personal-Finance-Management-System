@@ -1,0 +1,18 @@
+{% extends "base_app.html" %}{% load i18n %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block content %}
+<a class="pf-back" href="{% url 'reminders:settings' %}"><i class="bi bi-arrow-left"></i> {% trans "Settings" %}</a>
+<div class="pf-page-head"><h1 class="pf-h1">{{ c.title }}</h1></div>
+<section class="pf-card pf-form">
+  <h2 class="pf-h2">{% trans "Reminder rules" %}</h2>
+  <form method="post" novalidate data-once>
+    {% csrf_token %}
+    {% include "reminders/_rules_fields.html" %}
+    <button type="submit" class="btn pf-btn pf-btn-primary pf-btn-inline">{% trans "Save changes" %}</button>
+  </form>
+  {% if has_custom %}
+  <form method="post" action="{% url 'reminders:commitment_reminders_reset' c.pk %}" class="pf-section" data-once>{% csrf_token %}
+    <button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Use default rules" %}</button></form>
+  {% endif %}
+</section>
+{% endblock %}

@@ -39,3 +39,8 @@ urlpatterns += [
     _path("loans/", _include("loans.urls")),
 ]
 # <<< PFMS PAYMENTS URLS <<<
+
+
+# >>> PFMS REMINDERS URLS (managed block) >>>
+urlpatterns += [_path("", _include("reminders.urls"))]
+# <<< PFMS REMINDERS URLS <<<
