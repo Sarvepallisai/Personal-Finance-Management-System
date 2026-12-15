@@ -1,0 +1,17 @@
+:root {
+  --pf-bg: #F7F8FA;
+  --pf-card: #FFFFFF;
+  --pf-charcoal: #202624;
+  --pf-green: #15803D;
+  --pf-red: #DC2626;
+  --pf-amber: #D97706;
+  --pf-muted: #64748B;
+  --pf-border: #E5E7EB;
+  --pf-green-pale: #E7F3EA;
+  --pf-red-pale: #FFF1F0;
+  --pf-amber-pale: #FFF4DF;
+  --pf-radius: 16px;
+  --pf-shadow: 0 1px 2px rgba(32, 38, 36, .06), 0 4px 16px rgba(32, 38, 36, .04);
+  --pf-font: "Plus Jakarta Sans", "Noto Sans Telugu", "Noto Sans Devanagari",
+             system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

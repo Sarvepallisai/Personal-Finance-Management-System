@@ -121,3 +121,52 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# >>> PFMS FOUNDATION (managed block; do not edit between markers) >>>
+import os as _os
+from pathlib import Path as _Path
+
+_PFMS_BASE = _Path(__file__).resolve().parent.parent
+try:
+    from dotenv import load_dotenv as _load_dotenv
+    _load_dotenv(_PFMS_BASE / ".env")
+except ImportError:
+    pass
+
+for _app in ["core", "accounts", "payments", "loans", "reports", "reminders"]:
+    _cfg = f"{_app}.apps.{_app.capitalize()}Config"
+    if _cfg not in INSTALLED_APPS:
+        INSTALLED_APPS.append(_cfg)
+
+_locale_mw = "django.middleware.locale.LocaleMiddleware"
+if _locale_mw not in MIDDLEWARE:
+    _i = MIDDLEWARE.index("django.contrib.sessions.middleware.SessionMiddleware")
+    MIDDLEWARE.insert(_i + 1, _locale_mw)
+
+_tpl_dir = _PFMS_BASE / "templates"
+if _tpl_dir not in [_Path(_d) for _d in TEMPLATES[0]["DIRS"]]:
+    TEMPLATES[0]["DIRS"].append(_tpl_dir)
+
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("te", "తెలుగు"), ("hi", "हिन्दी")]
+LOCALE_PATHS = [_PFMS_BASE / "locale"]
+TIME_ZONE = "Asia/Kolkata"
+USE_I18N = True
+USE_TZ = True
+
+STATICFILES_DIRS = [_PFMS_BASE / "static"]
+
+LOGIN_URL = "accounts:login"
+LOGIN_REDIRECT_URL = "reports:dashboard"
+LOGOUT_REDIRECT_URL = "accounts:login"
+
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+
+# Local demonstration email: messages are saved as files, never really sent.
+EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+EMAIL_FILE_PATH = _PFMS_BASE / "sent_emails"
+DEFAULT_FROM_EMAIL = "PFMS <no-reply@pfms.local>"
+# <<< PFMS FOUNDATION <<<

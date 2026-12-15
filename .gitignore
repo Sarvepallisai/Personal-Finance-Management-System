@@ -29,3 +29,9 @@ media/
 # Testing
 .pytest_cache/
 .coverage
+
+# PFMS
+.backups/
+sent_emails/
+*.sqlite3
+*.pyc
