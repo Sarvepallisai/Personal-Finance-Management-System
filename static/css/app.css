@@ -1,0 +1,48 @@
+html { -webkit-text-size-adjust: 100%; }
+body { font-family: var(--pf-font); background: var(--pf-bg); color: var(--pf-charcoal); font-size: 1rem; line-height: 1.55; }
+.pf-hide { display: none !important; }
+
+.pf-auth-wrap { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; gap: 20px; }
+.pf-auth-card { width: 100%; max-width: 440px; background: var(--pf-card); border: 1px solid var(--pf-border); border-radius: 20px; box-shadow: var(--pf-shadow); padding: 32px 28px; }
+@media (max-width: 480px) { .pf-auth-card { padding: 24px 18px; border-radius: 18px; } }
+
+.pf-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.pf-brand-mark { width: 44px; height: 44px; border-radius: 12px; background: var(--pf-charcoal); color: #fff; display: grid; place-items: center; flex: none; }
+.pf-brand-name { font-weight: 800; font-size: 1.25rem; letter-spacing: .02em; line-height: 1.1; }
+.pf-brand-tag { color: var(--pf-muted); font-size: .85rem; }
+
+.pf-title { font-size: 1.5rem; font-weight: 800; margin: 0 0 4px; }
+.pf-sub { color: var(--pf-muted); margin-bottom: 20px; }
+.pf-label { font-weight: 600; font-size: .95rem; margin-bottom: 6px; display: block; }
+.pf-optional { color: var(--pf-muted); font-weight: 500; }
+
+.pf-input.form-control { min-height: 52px; border-radius: 12px; border: 1.5px solid var(--pf-border); padding: 0 14px; font-size: 1rem; color: var(--pf-charcoal); background: #fff; }
+.pf-input.form-control:focus { border-color: var(--pf-charcoal); box-shadow: 0 0 0 4px rgba(32, 38, 36, .12); }
+.pf-input.form-control.is-invalid { border-color: var(--pf-red); background-image: none; }
+.pf-pw { position: relative; }
+.pf-pw .pf-input.form-control { padding-right: 56px; }
+.pf-pw-toggle { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--pf-muted); border-radius: 10px; display: grid; place-items: center; }
+.pf-pw-toggle:hover { background: var(--pf-bg); color: var(--pf-charcoal); }
+.pf-pw-toggle:focus-visible, .pf-lang button:focus-visible, .pf-btn:focus-visible, .pf-link:focus-visible, .pf-link-soft:focus-visible { outline: 3px solid rgba(32, 38, 36, .35); outline-offset: 2px; }
+
+.pf-btn { min-height: 52px; width: 100%; border-radius: 12px; font-weight: 700; font-size: 1rem; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.pf-btn-primary { background: var(--pf-charcoal); border: 1px solid var(--pf-charcoal); color: #fff; }
+.pf-btn-primary:hover, .pf-btn-primary:focus, .pf-btn-primary:active { background: #111715; border-color: #111715; color: #fff; }
+.pf-btn:disabled { opacity: .7; }
+
+.pf-error { color: var(--pf-red); font-size: .9rem; margin-top: 6px; }
+.pf-help { color: var(--pf-muted); font-size: .85rem; margin-top: 6px; }
+.pf-alert { border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: .95rem; display: flex; gap: 10px; align-items: flex-start; }
+.pf-alert svg { flex: none; margin-top: 2px; }
+.pf-alert-error { background: var(--pf-red-pale); color: #991B1B; border: 1px solid #FECACA; }
+.pf-alert-success { background: var(--pf-green-pale); color: #166534; border: 1px solid #BBF7D0; }
+.pf-alert-info { background: var(--pf-amber-pale); color: #92400E; border: 1px solid #FDE2A8; }
+
+.pf-link { color: var(--pf-charcoal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pf-link-soft { color: var(--pf-muted); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.pf-link-soft:hover { color: var(--pf-charcoal); text-decoration: underline; }
+.pf-auth-foot { text-align: center; margin: 22px 0 0; color: var(--pf-muted); }
+
+.pf-lang { display: inline-flex; background: #fff; border: 1px solid var(--pf-border); border-radius: 999px; padding: 4px; gap: 2px; }
+.pf-lang button { border: 0; background: transparent; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: var(--pf-muted); font-family: inherit; }
+.pf-lang button[aria-current="true"] { background: var(--pf-charcoal); color: #fff; }

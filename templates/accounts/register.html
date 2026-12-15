@@ -1,0 +1,17 @@
+{% extends "base_auth.html" %}{% load i18n %}
+{% block title %}{% trans "Create account" %}{% endblock %}
+{% block content %}
+<h1 class="pf-title">{% trans "Create your account" %}</h1>
+<p class="pf-sub">{% trans "Add an email, a mobile number, or both. You can use either one to sign in." %}</p>
+<form method="post" novalidate data-once>
+  {% csrf_token %}
+  {% include "accounts/_form_errors.html" %}
+  {% include "accounts/_field.html" with field=form.full_name %}
+  {% include "accounts/_field.html" with field=form.email optional=True %}
+  {% include "accounts/_field.html" with field=form.mobile optional=True %}
+  {% include "accounts/_password_field.html" with field=form.password1 %}
+  {% include "accounts/_password_field.html" with field=form.password2 %}
+  <button type="submit" class="btn pf-btn pf-btn-primary">{% trans "Create account" %}</button>
+</form>
+<p class="pf-auth-foot">{% trans "Already have an account?" %} <a class="pf-link" href="{% url 'accounts:login' %}">{% trans "Sign in" %}</a></p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base_auth.html" %}{% load i18n %}
+{% block title %}{% trans "Sign in" %}{% endblock %}
+{% block content %}
+<h1 class="pf-title">{% trans "Welcome back" %}</h1>
+<p class="pf-sub">{% trans "Sign in to see your payment plan." %}</p>
+<form method="post" novalidate data-once>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "accounts/_form_errors.html" %}
+  {% include "accounts/_field.html" with field=form.identifier %}
+  {% include "accounts/_password_field.html" with field=form.password %}
+  <div class="text-end mb-3"><a class="pf-link-soft" href="{% url 'accounts:forgot_password' %}">{% trans "Forgot password?" %}</a></div>
+  <button type="submit" class="btn pf-btn pf-btn-primary">{% trans "Sign in" %}</button>
+</form>
+<p class="pf-auth-foot">{% trans "New to PFMS?" %} <a class="pf-link" href="{% url 'accounts:register' %}">{% trans "Create an account" %}</a></p>
+{% endblock %}

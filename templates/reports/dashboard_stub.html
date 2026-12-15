@@ -1,0 +1,12 @@
+{% extends "base_auth.html" %}{% load i18n %}
+{% block title %}{% trans "Home" %}{% endblock %}
+{% block content %}
+<h1 class="pf-title">{% blocktrans with name=user.first_name|default:user.username %}Hello, {{ name }}{% endblocktrans %}</h1>
+<div class="pf-alert pf-alert-info" role="status">
+  <div>{% trans "Temporary page: you are signed in. The real dashboard is built in a later step." %}</div>
+</div>
+<form method="post" action="{% url 'accounts:logout' %}">
+  {% csrf_token %}
+  <button type="submit" class="btn pf-btn pf-btn-primary">{% trans "Sign out" %}</button>
+</form>
+{% endblock %}

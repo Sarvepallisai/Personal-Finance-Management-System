@@ -170,3 +170,18 @@ EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
 EMAIL_FILE_PATH = _PFMS_BASE / "sent_emails"
 DEFAULT_FROM_EMAIL = "PFMS <no-reply@pfms.local>"
 # <<< PFMS FOUNDATION <<<
+
+
+# >>> PFMS ACCOUNTS (managed block) >>>
+from pathlib import Path as _P2
+_B2 = _P2(__file__).resolve().parent.parent
+
+AUTHENTICATION_BACKENDS = [
+    "accounts.backends.IdentifierBackend",
+    "django.contrib.auth.backends.ModelBackend",  # keeps /admin/ username login working
+]
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24
+SMS_LOG_FILE = _B2 / "sent_sms" / "sms_log.txt"  # simulated SMS, local demo only
+LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
+LANGUAGE_COOKIE_SAMESITE = "Lax"
+# <<< PFMS ACCOUNTS <<<

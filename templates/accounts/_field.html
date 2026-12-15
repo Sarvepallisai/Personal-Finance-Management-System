@@ -1,0 +1,7 @@
+{% load i18n %}
+<div class="mb-3">
+  <label class="pf-label" for="{{ field.id_for_label }}">{{ field.label }}{% if optional %} <span class="pf-optional">({% trans "optional" %})</span>{% endif %}</label>
+  {{ field }}
+  {% if field.help_text %}<div class="pf-help">{{ field.help_text }}</div>{% endif %}
+  {% for error in field.errors %}<div class="pf-error" role="alert">{{ error }}</div>{% endfor %}
+</div>

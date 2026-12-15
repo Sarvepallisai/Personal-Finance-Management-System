@@ -20,3 +20,14 @@ from django.urls import path
 urlpatterns = [
     path('admin/', admin.site.urls),
 ]
+
+
+# >>> PFMS ACCOUNTS URLS (managed block) >>>
+from django.urls import include as _include, path as _path  # noqa: E402
+
+urlpatterns += [
+    _path("i18n/", _include("django.conf.urls.i18n")),
+    _path("accounts/", _include("accounts.urls")),
+    _path("", _include("reports.urls")),
+]
+# <<< PFMS ACCOUNTS URLS <<<

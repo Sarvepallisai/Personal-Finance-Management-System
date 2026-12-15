@@ -35,3 +35,4 @@ media/
 sent_emails/
 *.sqlite3
 *.pyc
+sent_sms/
