@@ -1,0 +1,9 @@
+{% load i18n pf_extras %}
+<a class="pf-card pf-commit{% if not loan.is_active %} is-inactive{% endif %}" href="{% url 'loans:loan_detail' loan.pk %}">
+  <div class="pf-commit-head"><span class="pf-row-icon"><i class="bi bi-bank" aria-hidden="true"></i></span>
+    <div><div class="pf-row-title">{{ loan.title }}</div><div class="pf-row-sub">{{ loan.amount|inr }} {% trans "per month" %}</div></div></div>
+  <div class="pf-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ s.progress_percent }}"><span style="width: {{ s.progress_percent }}%"></span></div>
+  <div class="pf-row-sub">{% blocktrans with a=s.completed_count b=s.total %}{{ a }} of {{ b }} installments paid{% endblocktrans %}</div>
+  {% if s.next_due %}<div class="pf-row-sub">{% trans "Next:" %} {{ s.next_due.due_date|date:"j M Y" }} {% include "payments/_status_badge.html" with status=s.next_due.status %}</div>
+  {% elif s.finished %}<div class="pf-row-sub"><span class="pf-badge pf-tone-green"><i class="bi bi-check-circle-fill"></i> {% trans "All installments paid" %}</span></div>{% endif %}
+</a>

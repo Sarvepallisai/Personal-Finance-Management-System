@@ -1,0 +1,39 @@
+{% extends "base_app.html" %}{% load i18n pf_extras %}
+{% block title %}{% trans "Monthly schedule" %}{% endblock %}
+{% block content %}
+<div class="pf-page-head">
+  <h1 class="pf-h1">{% trans "Monthly schedule" %}</h1>
+  <div class="pf-monthnav">
+    <a class="pf-icon-btn" href="?month={{ prev_month }}" aria-label="{% trans 'Previous month' %}"><i class="bi bi-chevron-left"></i></a>
+    <strong>{{ month_date|date:"F Y" }}</strong>
+    <a class="pf-icon-btn" href="?month={{ next_month }}" aria-label="{% trans 'Next month' %}"><i class="bi bi-chevron-right"></i></a>
+    {% if not is_current %}<a class="pf-link-soft" href="{% url 'payments:schedule' %}">{% trans "This month" %}</a>{% endif %}
+  </div>
+</div>
+
+<div class="pf-stats">
+  <div class="pf-card pf-stat"><span>{% trans "Scheduled this month" %}</span><strong>{{ tt.totals.scheduled|inr }}</strong>{% if tt.totals.estimated %}<em>{% blocktrans with e=tt.totals.estimated|inr %}includes {{ e }} estimated{% endblocktrans %}</em>{% endif %}</div>
+  <div class="pf-card pf-stat"><span>{% trans "Confirmed paid" %}</span><strong class="pf-green">{{ tt.totals.paid|inr }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Remaining to confirm" %}</span><strong>{{ tt.totals.remaining|inr }}</strong>{% if tt.totals.unknown_count %}<em>{% blocktrans with n=tt.totals.unknown_count %}+ {{ n }} bill(s) with amount to be confirmed{% endblocktrans %}</em>{% endif %}</div>
+</div>
+
+{% if tt.previous.items %}
+<section class="pf-section">
+  <h2 class="pf-h2">{% trans "Earlier payments not yet confirmed" %}</h2>
+  <p class="pf-muted">{% blocktrans with r=tt.previous.remaining_total|inr %}{{ r }} from earlier months. This is kept separate from this month's totals.{% endblocktrans %}</p>
+  <div class="pf-card pf-list">{% for o in tt.previous.items %}{% include "payments/_occurrence_row.html" with o=o %}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% for g in tt.groups %}
+<section class="pf-section">
+  <div class="pf-daygroup-head">
+    <h2 class="pf-h2">{{ g.date|date:"l, j F" }}</h2>
+    <div class="pf-daygroup-total"><strong>{{ g.scheduled|inr }}</strong><span>{% blocktrans with c=g.cumulative|inr %}Needed by this date: {{ c }}{% endblocktrans %}</span></div>
+  </div>
+  <div class="pf-card pf-list">{% for o in g.items %}{% include "payments/_occurrence_row.html" with o=o show_seq=True %}{% endfor %}</div>
+</section>
+{% empty %}
+<div class="pf-card pf-empty"><i class="bi bi-calendar3" aria-hidden="true"></i><p class="pf-muted">{% trans "No payments are scheduled for this month." %}</p></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base_app.html" %}{% load i18n pf_extras %}
+{% block title %}{{ occ.title_snapshot }}{% endblock %}
+{% block content %}
+<a class="pf-back" href="{% url 'payments:commitment_detail' occ.commitment_id %}"><i class="bi bi-arrow-left"></i> {{ occ.commitment.title }}</a>
+<div class="pf-page-head">
+  <div>
+    <h1 class="pf-h1">{{ occ.title_snapshot }}{% if occ.sequence_number and occ.category_snapshot == "LOAN_EMI" %} · #{{ occ.sequence_number }}{% endif %}</h1>
+    <p class="pf-muted pf-mb0">{{ occ.get_category_snapshot_display }} · {% blocktrans with d=occ.due_date|date:"l, j F Y" %}Due {{ d }}{% endblocktrans %}{% if occ.payment_method_snapshot %} · {{ occ.payment_method_snapshot }}{% endif %}{% if occ.debit_time_snapshot %} · {{ occ.debit_time_snapshot|time:"g:i A" }}{% endif %}</p>
+  </div>
+  {% include "payments/_status_badge.html" with status=occ.status %}
+</div>
+
+{% if occ.is_cancelled %}<div class="pf-alert pf-alert-info"><div>{% trans "This payment was cancelled because the schedule changed. Its history is kept." %}</div></div>{% endif %}
+
+<div class="pf-stats">
+  <div class="pf-card pf-stat"><span>{% trans "Amount due" %}</span>
+    <strong>{% if occ.expected_amount is None %}{% trans "To be confirmed" %}{% else %}{{ occ.expected_amount|inr }}{% endif %}</strong>
+    {% if occ.amount_type == "ESTIMATED" %}<em>{% trans "Estimated" %}</em>{% elif occ.amount_type == "ACTUAL" %}<em>{% trans "Actual bill" %}{% if occ.original_estimate is not None %} · {% blocktrans with e=occ.original_estimate|inr %}estimate was {{ e }}{% endblocktrans %}{% endif %}</em>{% endif %}</div>
+  <div class="pf-card pf-stat"><span>{% trans "Confirmed paid" %}</span><strong class="pf-green">{{ occ.paid_amount|inr }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Remaining" %}</span><strong>{% if occ.remaining is None %}—{% else %}{{ occ.remaining|inr }}{% endif %}</strong></div>
+</div>
+
+{% if occ.expected_amount is None and not occ.is_cancelled %}<div class="pf-alert pf-alert-info"><div>{% trans "The amount for this bill is not known yet. Enter the bill amount below when you receive it." %}</div></div>{% endif %}
+{% if occ.settlement_code == "NONE" %}<div class="pf-alert pf-alert-success"><div>{% trans "This bill is ₹0, so nothing needs to be paid." %}</div></div>{% endif %}
+
+{% if can_pay %}
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Confirm a payment" %}</h2>
+  <p class="pf-muted">{% trans "Only confirm money you have actually paid. PFMS never moves money for you." %}</p>
+  <form method="post" action="{% url 'payments:occurrence_confirm' occ.pk %}" novalidate data-once>
+    {% csrf_token %}
+    {% include "accounts/_form_errors.html" with form=confirm_form %}
+    {{ confirm_form.submission_token }}
+    {% if confirm_form.bill_amount %}{% include "accounts/_field.html" with field=confirm_form.bill_amount %}{% endif %}
+    {% include "accounts/_field.html" with field=confirm_form.amount %}
+    {% if occ.remaining %}<button type="button" class="pf-link-btn" data-fill-target="id_amount" data-fill-value="{{ occ.remaining|stringformat:'.2f' }}">{% blocktrans with r=occ.remaining|inr %}Pay the full remaining {{ r }}{% endblocktrans %}</button>{% endif %}
+    {% include "accounts/_field.html" with field=confirm_form.paid_on %}
+    {% include "accounts/_field.html" with field=confirm_form.note optional=True %}
+    <button type="submit" class="btn pf-btn pf-btn-primary pf-btn-inline"><i class="bi bi-check2-circle"></i> {% trans "Confirm payment" %}</button>
+  </form>
+</section>
+{% endif %}
+
+{% if can_edit_bill %}
+<details class="pf-card pf-form pf-section">
+  <summary class="pf-h2 pf-summary">{% trans "Update bill amount" %}</summary>
+  <form method="post" action="{% url 'payments:occurrence_bill' occ.pk %}" novalidate data-once>
+    {% csrf_token %}
+    {% include "accounts/_form_errors.html" with form=bill_form %}
+    {% include "accounts/_field.html" with field=bill_form.amount %}
+    <button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Save bill amount" %}</button>
+  </form>
+</details>
+{% endif %}
+
+{% if can_pay %}
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Remind me later" %}</h2>
+  {% if snoozed %}<p class="pf-muted">{% blocktrans with t=occ.snoozed_until|date:"j M, g:i A" %}Reminders are paused until {{ t }}. The due date has not changed.{% endblocktrans %}</p>{% endif %}
+  <form method="post" action="{% url 'payments:occurrence_snooze' occ.pk %}" class="pf-inline-form" data-once>
+    {% csrf_token %}
+    {{ snooze_form.when }}
+    <button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Pause reminders" %}</button>
+  </form>
+</section>
+{% endif %}
+
+<section class="pf-section">
+  <h2 class="pf-h2">{% trans "Confirmation history" %}</h2>
+  {% if confirmations %}
+  <div class="pf-card pf-list">
+    {% for conf in confirmations %}
+    <div class="pf-row pf-row-static{% if conf.is_reversed %} is-reversed{% endif %}">
+      <span class="pf-row-icon"><i class="bi bi-{% if conf.is_reversed %}arrow-counterclockwise{% else %}check-circle{% endif %}" aria-hidden="true"></i></span>
+      <span class="pf-row-main">
+        <span class="pf-row-title">{{ conf.amount|inr }}</span>
+        <span class="pf-row-sub">{% blocktrans with d=conf.paid_on|date:"j M Y" %}Paid on {{ d }}{% endblocktrans %}{% if conf.note %} · {{ conf.note }}{% endif %}{% if conf.is_reversed %} · <span class="pf-badge pf-tone-grey">{% trans "Undone" %}</span>{% endif %}</span>
+      </span>
+      {% if not conf.is_reversed %}
+      <form method="post" action="{% url 'payments:confirmation_undo' conf.pk %}" data-confirm="{% trans 'Undo this confirmation? It will stay in your history as undone.' %}">{% csrf_token %}<button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline"><i class="bi bi-arrow-counterclockwise"></i> {% trans "Undo" %}</button></form>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<div class="pf-card pf-empty"><p class="pf-muted">{% trans "No payments confirmed yet." %}</p></div>{% endif %}
+</section>
+{% endblock %}

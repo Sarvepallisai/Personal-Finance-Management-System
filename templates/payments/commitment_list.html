@@ -1,0 +1,44 @@
+{% extends "base_app.html" %}{% load i18n pf_extras %}
+{% block title %}{% trans "Payments" %}{% endblock %}
+{% block content %}
+<div class="pf-page-head">
+  <h1 class="pf-h1">{% trans "Payments" %}</h1>
+  <div class="pf-actions">
+    <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'payments:schedule' %}"><i class="bi bi-calendar3"></i> {% trans "Monthly schedule" %}</a>
+    <a class="btn pf-btn pf-btn-primary pf-btn-inline" href="{% url 'payments:commitment_new' %}"><i class="bi bi-plus-lg"></i> {% trans "Add payment" %}</a>
+  </div>
+</div>
+
+{% if needs %}
+<section class="pf-section">
+  <h2 class="pf-h2">{% trans "Needs your confirmation" %}</h2>
+  <div class="pf-card pf-list">{% for o in needs %}{% include "payments/_occurrence_row.html" with o=o %}{% endfor %}</div>
+  {% if needs_total > needs|length %}<p class="pf-muted">{% blocktrans with n=needs_total %}Showing the oldest 15 of {{ n }}. Open the monthly schedule to see the rest.{% endblocktrans %}</p>{% endif %}
+</section>
+{% endif %}
+
+<nav class="pf-chips" aria-label="{% trans 'Filter by type' %}">
+  <a class="pf-chip{% if not category %} active{% endif %}" href="{% url 'payments:commitment_list' %}">{% trans "All" %}</a>
+  {% for value, label in categories %}<a class="pf-chip{% if category == value %} active{% endif %}" href="?category={{ value }}">{{ label }}</a>{% endfor %}
+</nav>
+
+{% if active %}
+<div class="pf-grid">
+  {% for c in active %}{% include "payments/_commitment_card.html" %}{% endfor %}
+</div>
+{% else %}
+<div class="pf-card pf-empty">
+  <i class="bi bi-wallet2" aria-hidden="true"></i>
+  <h2 class="pf-h2">{% trans "No payments yet" %}</h2>
+  <p class="pf-muted">{% trans "Add a loan, a credit card bill, rent or any other payment, and PFMS will build your schedule." %}</p>
+  <a class="btn pf-btn pf-btn-primary pf-btn-inline" href="{% url 'payments:commitment_new' %}">{% trans "Add your first payment" %}</a>
+</div>
+{% endif %}
+
+{% if inactive %}
+<details class="pf-section">
+  <summary class="pf-h2 pf-summary">{% trans "Deactivated payments" %} ({{ inactive|length }})</summary>
+  <div class="pf-grid">{% for c in inactive %}{% include "payments/_commitment_card.html" %}{% endfor %}</div>
+</details>
+{% endif %}
+{% endblock %}

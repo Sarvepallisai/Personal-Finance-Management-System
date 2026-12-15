@@ -1,0 +1,19 @@
+{% extends "base_app.html" %}{% load i18n pf_extras %}
+{% block title %}{% trans "Loans" %}{% endblock %}
+{% block content %}
+<div class="pf-page-head">
+  <h1 class="pf-h1">{% trans "Loans" %}</h1>
+  <a class="btn pf-btn pf-btn-primary pf-btn-inline" href="{% url 'payments:commitment_new' %}?category=LOAN_EMI"><i class="bi bi-plus-lg"></i> {% trans "Add loan" %}</a>
+</div>
+{% if active %}
+<div class="pf-grid">
+  {% for loan, s in active %}{% include "loans/_loan_card.html" %}{% endfor %}
+</div>
+{% else %}
+<div class="pf-card pf-empty"><i class="bi bi-bank" aria-hidden="true"></i><h2 class="pf-h2">{% trans "No loans yet" %}</h2>
+  <p class="pf-muted">{% trans "Add a loan or EMI to see its installment schedule and progress." %}</p>
+  <a class="btn pf-btn pf-btn-primary pf-btn-inline" href="{% url 'payments:commitment_new' %}?category=LOAN_EMI">{% trans "Add a loan" %}</a></div>
+{% endif %}
+{% if inactive %}<details class="pf-section"><summary class="pf-h2 pf-summary">{% trans "Deactivated loans" %} ({{ inactive|length }})</summary><div class="pf-grid">{% for loan, s in inactive %}{% include "loans/_loan_card.html" %}{% endfor %}</div></details>{% endif %}
+<p class="pf-muted">{% trans "Figures count scheduled installments only. They are not your outstanding loan balance." %}</p>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% load i18n pf_extras %}
+<a class="pf-row" href="{% url 'payments:occurrence_detail' o.pk %}">
+  <span class="pf-row-icon"><i class="bi bi-{{ o.category_snapshot|category_icon }}" aria-hidden="true"></i></span>
+  <span class="pf-row-main">
+    <span class="pf-row-title">{{ o.title_snapshot }}{% if show_seq and o.sequence_number %} · #{{ o.sequence_number }}{% endif %}</span>
+    <span class="pf-row-sub">{{ o.due_date|date:"j M Y" }} {% include "payments/_status_badge.html" with status=o.status %}</span>
+  </span>
+  <span class="pf-row-amount">
+    {% if o.expected_amount is None %}<span class="pf-amount-unknown">{% trans "Amount to be confirmed" %}</span>
+    {% else %}<span class="pf-amount">{{ o.expected_amount|inr }}</span>
+      {% if o.paid_amount %}<span class="pf-amount-sub">{% blocktrans with p=o.paid_amount|inr %}{{ p }} paid{% endblocktrans %}</span>{% endif %}
+      {% if o.amount_type == "ESTIMATED" %}<span class="pf-tag">{% trans "Estimated" %}</span>{% endif %}
+    {% endif %}
+  </span>
+</a>

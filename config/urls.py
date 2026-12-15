@@ -31,3 +31,11 @@ urlpatterns += [
     _path("", _include("reports.urls")),
 ]
 # <<< PFMS ACCOUNTS URLS <<<
+
+
+# >>> PFMS PAYMENTS URLS (managed block) >>>
+urlpatterns += [
+    _path("payments/", _include("payments.urls")),
+    _path("loans/", _include("loans.urls")),
+]
+# <<< PFMS PAYMENTS URLS <<<

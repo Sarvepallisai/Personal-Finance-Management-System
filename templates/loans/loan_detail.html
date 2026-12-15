@@ -1,0 +1,46 @@
+{% extends "base_app.html" %}{% load i18n pf_extras %}
+{% block title %}{{ loan.title }}{% endblock %}
+{% block content %}
+<a class="pf-back" href="{% url 'loans:loan_list' %}"><i class="bi bi-arrow-left"></i> {% trans "Loans" %}</a>
+<div class="pf-page-head">
+  <h1 class="pf-h1">{{ loan.title }}{% if not loan.is_active %} <span class="pf-badge pf-tone-grey">{% trans "Deactivated" %}</span>{% endif %}</h1>
+  <div class="pf-actions">
+    <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'payments:commitment_edit' loan.pk %}"><i class="bi bi-pencil"></i> {% trans "Edit" %}</a>
+    {% if loan.is_active %}
+    <form method="post" action="{% url 'payments:commitment_deactivate' loan.pk %}" data-confirm="{% trans 'Deactivate this loan? Future unconfirmed installments will be cancelled. Your history is kept.' %}">{% csrf_token %}<button class="btn pf-btn pf-btn-secondary pf-btn-inline" type="submit"><i class="bi bi-pause-circle"></i> {% trans "Deactivate" %}</button></form>
+    {% else %}
+    <form method="post" action="{% url 'payments:commitment_reactivate' loan.pk %}">{% csrf_token %}<button class="btn pf-btn pf-btn-primary pf-btn-inline" type="submit"><i class="bi bi-play-circle"></i> {% trans "Reactivate" %}</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="pf-card pf-section">
+  <div class="pf-progress big" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ s.progress_percent }}"><span style="width: {{ s.progress_percent }}%"></span></div>
+  <p class="pf-progress-text">{% blocktrans with a=s.completed_count b=s.total p=s.progress_percent %}{{ a }} of {{ b }} installments paid ({{ p }}%){% endblocktrans %}</p>
+</div>
+
+<div class="pf-stats">
+  <div class="pf-card pf-stat"><span>{% trans "Installment amount" %}</span><strong>{{ loan.amount|inr }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Installments remaining" %}</span><strong>{{ s.remaining_count }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Remaining scheduled installments" %}</span><strong>{{ s.remaining_amount|inr }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Confirmed paid so far" %}</span><strong class="pf-green">{{ s.paid_amount|inr }}</strong></div>
+</div>
+<p class="pf-muted">{% trans "These figures count scheduled installments only. They are not your outstanding loan balance." %}</p>
+
+{% if s.earlier_count and loan.is_active %}
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Paid some installments earlier?" %}</h2>
+  <p class="pf-muted">{% blocktrans with n=s.earlier_count %}{{ n }} earlier installments are not confirmed. If you already paid them on their due dates, you can mark them all as paid at once.{% endblocktrans %}</p>
+  <form method="post" action="{% url 'loans:loan_confirm_earlier' loan.pk %}" data-once data-confirm="{% trans 'Mark all earlier installments as paid on their due dates?' %}">
+    {% csrf_token %}
+    <label class="pf-check"><input type="checkbox" name="agree"> {% trans "I confirm that I paid these installments on their due dates." %}</label>
+    <button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Mark earlier installments as paid" %}</button>
+  </form>
+</section>
+{% endif %}
+
+<section class="pf-section">
+  <h2 class="pf-h2">{% trans "Installments" %}</h2>
+  <div class="pf-card pf-list">{% for o in s.occurrences %}{% include "payments/_occurrence_row.html" with o=o show_seq=True %}{% empty %}<p class="pf-muted pf-pad">{% trans "No installments are scheduled." %}</p>{% endfor %}</div>
+</section>
+{% endblock %}

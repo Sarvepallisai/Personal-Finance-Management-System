@@ -1,0 +1,33 @@
+{% extends "base_app.html" %}{% load i18n pf_extras %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block content %}
+<a class="pf-back" href="{% url 'payments:commitment_list' %}"><i class="bi bi-arrow-left"></i> {% trans "Payments" %}</a>
+<div class="pf-page-head">
+  <h1 class="pf-h1">{{ c.title }}{% if not c.is_active %} <span class="pf-badge pf-tone-grey">{% trans "Deactivated" %}</span>{% endif %}</h1>
+  <div class="pf-actions">
+    <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'payments:commitment_edit' c.pk %}"><i class="bi bi-pencil"></i> {% trans "Edit" %}</a>
+    {% if c.is_active %}
+    <form method="post" action="{% url 'payments:commitment_deactivate' c.pk %}" data-confirm="{% trans 'Deactivate this payment? Future unconfirmed payments will be cancelled. Your history is kept.' %}">{% csrf_token %}<button class="btn pf-btn pf-btn-secondary pf-btn-inline" type="submit"><i class="bi bi-pause-circle"></i> {% trans "Deactivate" %}</button></form>
+    {% else %}
+    <form method="post" action="{% url 'payments:commitment_reactivate' c.pk %}">{% csrf_token %}<button class="btn pf-btn pf-btn-primary pf-btn-inline" type="submit"><i class="bi bi-play-circle"></i> {% trans "Reactivate" %}</button></form>
+    {% endif %}
+  </div>
+</div>
+
+<div class="pf-card pf-facts">
+  <div><span>{% trans "Type" %}</span><strong>{{ c.get_category_display }}</strong></div>
+  <div><span>{% trans "How often" %}</span><strong>{{ c.get_frequency_display }}</strong></div>
+  <div><span>{% trans "Amount" %}</span><strong>{% if c.amount_type == "UNKNOWN" %}{% trans "To be confirmed" %}{% else %}{{ c.amount|inr }}{% endif %} · {{ c.get_amount_type_display }}</strong></div>
+  <div><span>{% trans "First payment" %}</span><strong>{{ c.start_date|date:"j M Y" }}</strong></div>
+  {% if c.due_day %}<div><span>{% trans "Due day" %}</span><strong>{{ c.due_day }}</strong></div>{% endif %}
+  {% if c.installment_count %}<div><span>{% trans "Number of payments" %}</span><strong>{{ c.installment_count }}</strong></div>{% endif %}
+  {% if c.payment_method_nickname %}<div><span>{% trans "Payment method" %}</span><strong>{{ c.payment_method_nickname }}</strong></div>{% endif %}
+  {% if c.debit_time %}<div><span>{% trans "Debit time" %}</span><strong>{{ c.debit_time|time:"g:i A" }}</strong></div>{% endif %}
+</div>
+{% if c.notes %}<p class="pf-muted">{{ c.notes }}</p>{% endif %}
+
+{% if needs %}<section class="pf-section"><h2 class="pf-h2">{% trans "Needs your confirmation" %}</h2><div class="pf-card pf-list">{% for o in needs %}{% include "payments/_occurrence_row.html" with o=o %}{% endfor %}</div></section>{% endif %}
+{% if upcoming %}<section class="pf-section"><h2 class="pf-h2">{% trans "Upcoming" %}</h2><div class="pf-card pf-list">{% for o in upcoming %}{% include "payments/_occurrence_row.html" with o=o %}{% endfor %}</div></section>{% endif %}
+{% if history %}<section class="pf-section"><h2 class="pf-h2">{% trans "Paid history" %}</h2><div class="pf-card pf-list">{% for o in history %}{% include "payments/_occurrence_row.html" with o=o %}{% endfor %}</div></section>{% endif %}
+{% if not needs and not upcoming and not history %}<div class="pf-card pf-empty"><p class="pf-muted">{% trans "There are no scheduled payments right now." %}</p></div>{% endif %}
+{% endblock %}

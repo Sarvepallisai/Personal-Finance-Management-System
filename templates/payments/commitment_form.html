@@ -1,0 +1,28 @@
+{% extends "base_app.html" %}{% load i18n %}
+{% block title %}{% if commitment %}{% trans "Edit payment" %}{% else %}{% trans "Add payment" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="pf-page-head"><h1 class="pf-h1">{% if commitment %}{% trans "Edit payment" %}{% else %}{% trans "Add payment" %}{% endif %}</h1></div>
+{% if commitment %}<div class="pf-alert pf-alert-info"><div>{% trans "Changes apply to future, unconfirmed payments only. Past and confirmed payments keep their original details." %}</div></div>{% endif %}
+<form method="post" novalidate data-once data-commitment-form class="pf-card pf-form">
+  {% csrf_token %}
+  {% include "accounts/_form_errors.html" %}
+  {% include "accounts/_field.html" with field=form.title %}
+  {% include "accounts/_field.html" with field=form.category %}
+  <div data-hide-loan>{% include "accounts/_field.html" with field=form.frequency %}</div>
+  {% include "accounts/_field.html" with field=form.amount_type %}
+  <div data-amount>{% include "accounts/_field.html" with field=form.amount %}</div>
+  {% include "accounts/_field.html" with field=form.start_date %}
+  <div data-recurring>
+    {% include "accounts/_field.html" with field=form.due_day optional=True %}
+    {% include "accounts/_field.html" with field=form.installment_count %}
+    {% include "accounts/_field.html" with field=form.end_date optional=True %}
+  </div>
+  {% include "accounts/_field.html" with field=form.payment_method_nickname optional=True %}
+  {% include "accounts/_field.html" with field=form.debit_time optional=True %}
+  {% include "accounts/_field.html" with field=form.notes optional=True %}
+  <div class="pf-actions">
+    <button type="submit" class="btn pf-btn pf-btn-primary pf-btn-inline">{% trans "Save" %}</button>
+    <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% if commitment %}{% url 'payments:commitment_detail' commitment.pk %}{% else %}{% url 'payments:commitment_list' %}{% endif %}">{% trans "Cancel" %}</a>
+  </div>
+</form>
+{% endblock %}

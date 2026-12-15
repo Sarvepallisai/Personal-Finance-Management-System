@@ -1,0 +1,13 @@
+{% load i18n pf_extras %}
+<a class="pf-card pf-commit{% if not c.is_active %} is-inactive{% endif %}" href="{% url 'payments:commitment_detail' c.pk %}">
+  <div class="pf-commit-head">
+    <span class="pf-row-icon"><i class="bi bi-{{ c.category|category_icon }}" aria-hidden="true"></i></span>
+    <div><div class="pf-row-title">{{ c.title }}</div><div class="pf-row-sub">{{ c.get_category_display }} · {{ c.get_frequency_display }}</div></div>
+  </div>
+  <div class="pf-commit-amount">
+    {% if c.amount_type == "UNKNOWN" %}<span class="pf-amount-unknown">{% trans "Amount to be confirmed" %}</span>
+    {% else %}{{ c.amount|inr }}{% if c.amount_type == "ESTIMATED" %} <span class="pf-tag">{% trans "Estimated" %}</span>{% endif %}{% endif %}
+  </div>
+  {% if c.next_occurrence %}<div class="pf-row-sub">{% trans "Next:" %} {{ c.next_occurrence.due_date|date:"j M Y" }} {% include "payments/_status_badge.html" with status=c.next_occurrence.status %}</div>{% endif %}
+  {% if not c.is_active %}<div class="pf-row-sub"><span class="pf-badge pf-tone-grey">{% trans "Deactivated" %}</span></div>{% endif %}
+</a>

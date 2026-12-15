@@ -185,3 +185,11 @@ SMS_LOG_FILE = _B2 / "sent_sms" / "sms_log.txt"  # simulated SMS, local demo onl
 LANGUAGE_COOKIE_AGE = 60 * 60 * 24 * 365
 LANGUAGE_COOKIE_SAMESITE = "Lax"
 # <<< PFMS ACCOUNTS <<<
+
+
+# >>> PFMS PAYMENTS (managed block) >>>
+# SQLite: take the write lock when a transaction starts and wait up to 20 s,
+# so two simultaneous financial writes queue up instead of failing.
+if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
+    DATABASES["default"].setdefault("OPTIONS", {}).update({"transaction_mode": "IMMEDIATE", "timeout": 20})
+# <<< PFMS PAYMENTS <<<
