@@ -1,0 +1,18 @@
+{% load i18n pf_extras %}
+<section class="pf-section" aria-labelledby="ins-title">
+  <h2 id="ins-title" class="pf-h2">{% trans "Insights" %}</h2>
+  <div class="pf-card">
+    {% if ins.has_any %}
+    <ul class="pf-insights">
+      <li><i class="bi bi-calendar-week" aria-hidden="true"></i><span>{% blocktrans with a=ins.next7|inr %}You need to arrange {{ a }} in the next 7 days.{% endblocktrans %}</span></li>
+      <li><i class="bi bi-calendar-month" aria-hidden="true"></i><span>{% blocktrans with a=ins.next30|inr %}You need to arrange {{ a }} in the next 30 days.{% endblocktrans %}</span></li>
+      {% if ins.unknown30 %}<li><i class="bi bi-question-circle" aria-hidden="true"></i><span>{% blocktrans with n=ins.unknown30 %}{{ n }} bill(s) in the next 30 days have an amount to be confirmed. They are not included above.{% endblocktrans %}</span></li>{% endif %}
+      {% if ins.overdue_count %}<li><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>{% blocktrans with a=ins.overdue_total|inr n=ins.overdue_count %}{{ n }} earlier payment(s) are waiting for your confirmation ({{ a }}).{% endblocktrans %}</span></li>{% endif %}
+      {% if ins.busiest %}<li><i class="bi bi-graph-up" aria-hidden="true"></i><span>{% blocktrans with d=ins.busiest.date|date:"j M" a=ins.busiest.scheduled|inr %}Your busiest day this month is {{ d }} with {{ a }}.{% endblocktrans %}</span></li>{% endif %}
+      {% if ins.largest %}<li><i class="bi bi-arrow-up-circle" aria-hidden="true"></i><span>{% blocktrans with t=ins.largest.title_snapshot a=ins.largest.expected_amount|inr %}Your largest payment this month is {{ t }} ({{ a }}).{% endblocktrans %}</span></li>{% endif %}
+      {% if ins.top_category %}<li><i class="bi bi-pie-chart" aria-hidden="true"></i><span>{% blocktrans with c=ins.top_category.name p=ins.top_category.percent %}{{ c }} is the biggest share of this month ({{ p }}%).{% endblocktrans %}</span></li>{% endif %}
+      {% if ins.paid_percent is not None %}<li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>{% blocktrans with p=ins.paid_percent %}You have confirmed {{ p }}% of this month's scheduled amount.{% endblocktrans %}</span></li>{% endif %}
+    </ul>
+    {% else %}<p class="pf-muted pf-mb0">{% trans "Insights will appear when you have scheduled payments." %}</p>{% endif %}
+  </div>
+</section>

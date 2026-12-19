@@ -1,0 +1,51 @@
+{% load static i18n pf_extras %}{% get_current_language as CURRENT_LANG %}<!doctype html>
+<html lang="{{ CURRENT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% trans "Payment plan" %} · {{ month_date|date:"F Y" }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/print.css' %}">
+</head>
+<body>
+<main class="sheet">
+  <div class="noprint bar"><button type="button" id="pf-print">{% trans "Print" %}</button> <a href="{% url 'reports:reports' %}">{% trans "Back" %}</a></div>
+  <h1>{% trans "Payment plan" %} · {{ month_date|date:"F Y" }}</h1>
+  <p class="meta">{{ user.first_name }} · {% blocktrans with t=printed_on|date:"j M Y, g:i A" %}Printed on {{ t }}{% endblocktrans %}</p>
+
+  <table class="sum"><tr>
+    <td><span>{% trans "Total scheduled" %}</span><strong>{{ tt.totals.scheduled|inr }}</strong></td>
+    <td><span>{% trans "Confirmed paid" %}</span><strong>{{ tt.totals.paid|inr }}</strong></td>
+    <td><span>{% trans "Remaining to confirm" %}</span><strong>{{ tt.totals.remaining|inr }}</strong></td>
+  </tr></table>
+  {% if tt.totals.estimated %}<p class="note">{% blocktrans with e=tt.totals.estimated|inr %}Includes {{ e }} of estimated amounts.{% endblocktrans %}</p>{% endif %}
+  {% if tt.totals.unknown_count %}<p class="note">{% blocktrans with n=tt.totals.unknown_count %}{{ n }} bill(s) have an amount to be confirmed and are not included in the totals.{% endblocktrans %}</p>{% endif %}
+
+  {% if tt.previous.items %}
+  <h2>{% trans "Earlier payments not yet confirmed" %}</h2>
+  <p class="note">{% blocktrans with r=tt.previous.remaining_total|inr %}{{ r }} from earlier months. Kept separate from this month's totals.{% endblocktrans %}</p>
+  <table class="grid"><thead><tr><th>{% trans "Due date" %}</th><th>{% trans "Payment" %}</th><th class="n">{% trans "Remaining" %}</th><th class="tick">{% trans "Paid" %}</th></tr></thead><tbody>
+    {% for o in tt.previous.items %}<tr><td>{{ o.due_date|date:"j M Y" }}</td><td>{{ o.title_snapshot }}</td><td class="n">{% if o.remaining is None %}{% trans "To be confirmed" %}{% else %}{{ o.remaining|inr }}{% endif %}</td><td class="tick">☐</td></tr>{% endfor %}
+  </tbody></table>
+  {% endif %}
+
+  <h2>{% trans "Date-wise payments" %}</h2>
+  {% if tt.groups %}
+  <table class="grid"><thead><tr><th>{% trans "Date" %}</th><th>{% trans "Payment" %}</th><th class="n">{% trans "Amount due" %}</th><th class="n">{% trans "Needed by date" %}</th><th class="n">{% trans "Still to arrange by this date" %}</th><th class="tick">{% trans "Paid" %}</th></tr></thead>
+    {% for g in tt.groups %}<tbody>
+      {% for o in g.items %}<tr>
+        {% if forloop.first %}<td rowspan="{{ g.items|length }}">{{ g.date|date:"D, j M" }}</td>{% endif %}
+        <td>{{ o.title_snapshot }}{% if o.sequence_number and o.category_snapshot == "LOAN_EMI" %} #{{ o.sequence_number }}{% endif %}{% if o.amount_type == "ESTIMATED" %} <em>({% trans "Estimated" %})</em>{% endif %}</td>
+        <td class="n">{% if o.expected_amount is None %}{% trans "To be confirmed" %}{% else %}{{ o.expected_amount|inr }}{% endif %}</td>
+        {% if forloop.first %}<td class="n" rowspan="{{ g.items|length }}"><strong>{{ g.cumulative|inr }}</strong></td><td class="n" rowspan="{{ g.items|length }}"><strong>{{ g.cumulative_remaining|inr }}</strong></td>{% endif %}
+        <td class="tick">{% if o.settlement_code == "PAID" %}✓{% else %}☐{% endif %}</td>
+      </tr>{% endfor %}
+    </tbody>{% endfor %}
+  </table>
+  {% else %}<p>{% trans "No payments are scheduled for this month." %}</p>{% endif %}
+  <p class="note">{% trans "This plan is a reminder only. PFMS does not make payments. Tick each payment after you have paid it." %}</p>
+</main>
+<script src="{% static 'js/print.js' %}" defer></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ urlpatterns = [
     path("", views.commitment_list, name="commitment_list"),
     path("new/", views.commitment_new, name="commitment_new"),
     path("schedule/", views.schedule, name="schedule"),
+    path("calendar/", views.calendar_view, name="calendar"),
     path("<int:pk>/", views.commitment_detail, name="commitment_detail"),
     path("<int:pk>/edit/", views.commitment_edit, name="commitment_edit"),
     path("<int:pk>/deactivate/", views.commitment_deactivate, name="commitment_deactivate"),

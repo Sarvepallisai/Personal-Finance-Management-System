@@ -5,6 +5,7 @@
   <h1 class="pf-h1">{% trans "Payments" %}</h1>
   <div class="pf-actions">
     <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'payments:schedule' %}"><i class="bi bi-calendar3"></i> {% trans "Monthly schedule" %}</a>
+    <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'reports:export_csv' 'commitments' %}"><i class="bi bi-download" aria-hidden="true"></i> {% trans "Download CSV" %}</a>
     <a class="btn pf-btn pf-btn-primary pf-btn-inline" href="{% url 'payments:commitment_new' %}"><i class="bi bi-plus-lg"></i> {% trans "Add payment" %}</a>
   </div>
 </div>
@@ -17,15 +18,32 @@
 </section>
 {% endif %}
 
+<form method="get" class="pf-search" role="search">
+  <label class="visually-hidden" for="pf-q">{% trans "Search payments" %}</label>
+  <input id="pf-q" type="search" name="q" value="{{ q }}" maxlength="60" class="form-control pf-input" placeholder="{% trans 'Search by name, note or payment method' %}">
+  {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+  <button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline"><i class="bi bi-search" aria-hidden="true"></i> {% trans "Search" %}</button>
+  {% if q %}<a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'payments:commitment_list' %}">{% trans "Clear" %}</a>{% endif %}
+</form>
+
+{% if q and matches %}
+<section class="pf-section">
+  <h2 class="pf-h2">{% trans "Matching payment dates" %}</h2>
+  <div class="pf-card pf-list">{% for o in matches %}{% include "payments/_occurrence_row.html" with o=o show_seq=True %}{% endfor %}</div>
+</section>
+{% endif %}
+
 <nav class="pf-chips" aria-label="{% trans 'Filter by type' %}">
-  <a class="pf-chip{% if not category %} active{% endif %}" href="{% url 'payments:commitment_list' %}">{% trans "All" %}</a>
-  {% for value, label in categories %}<a class="pf-chip{% if category == value %} active{% endif %}" href="?category={{ value }}">{{ label }}</a>{% endfor %}
+  <a class="pf-chip{% if not category %} active{% endif %}" href="{% url 'payments:commitment_list' %}{% if q %}?q={{ q|urlencode }}{% endif %}">{% trans "All" %}</a>
+  {% for value, label in categories %}<a class="pf-chip{% if category == value %} active{% endif %}" href="?category={{ value }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ label }}</a>{% endfor %}
 </nav>
 
 {% if active %}
 <div class="pf-grid">
   {% for c in active %}{% include "payments/_commitment_card.html" %}{% endfor %}
 </div>
+{% elif q %}
+<div class="pf-card pf-empty"><i class="bi bi-search" aria-hidden="true"></i><h2 class="pf-h2">{% trans "No payments match your search" %}</h2></div>
 {% else %}
 <div class="pf-card pf-empty">
   <i class="bi bi-wallet2" aria-hidden="true"></i>

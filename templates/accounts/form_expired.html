@@ -1,0 +1,7 @@
+{% extends "base_auth.html" %}{% load i18n %}
+{% block title %}{% trans "Please try again" %}{% endblock %}
+{% block content %}
+<h1 class="pf-title">{% trans "Please try again" %}</h1>
+<p class="pf-sub">{% trans "This form expired or cookies are blocked. Open a fresh page and try again. Make sure cookies are allowed for PFMS." %}</p>
+<a class="btn pf-btn pf-btn-primary" href="{% url 'reports:dashboard' %}">{% trans "Go to PFMS" %}</a>
+{% endblock %}

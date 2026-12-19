@@ -20,6 +20,7 @@ from .models import Notification, ReminderRun, ReminderSetting
 
 logger = logging.getLogger(__name__)
 WINDOW_DAYS = 30
+SNOOZE_SLOT_BASE = 1000  # slot numbers above this mean "back after a snooze"
 
 
 @dataclass(frozen=True)
@@ -151,18 +152,33 @@ def process_user(user, today=None, now=None, source="LOGIN"):
         for channel, wanted, possible in (
             ("IN_APP", rules.in_app, True), ("EMAIL", rules.email, bool(email)), ("SMS_SIM", rules.sms, bool(mobile)),
         ):
-            if wanted and possible and _deliver(user, occ, channel, slot, title, message, email, mobile):
+            if not (wanted and possible):
+                continue
+            if _deliver(user, occ, channel, slot, title, message, email, mobile):
                 created += 1
-    if source != "LOGIN" or created:
+            elif _snooze_return_due(occ, channel) and _deliver(
+                user, occ, channel, SNOOZE_SLOT_BASE + occ.snooze_count, title, message, email, mobile,
+            ):
+                created += 1
+    # Per-user run records only for the button and for automatic runs that did something.
+    if source == "MANUAL" or (source == "LOGIN" and created):
         ReminderRun.objects.create(user=user, created_count=created, source=source)
     return created
+
+
+def _snooze_return_due(occ, channel):
+    # A snooze has ended and the person was last reminded before it ended: remind again, once per snooze.
+    if not occ.snooze_count or occ.snoozed_until is None:
+        return False
+    last = Notification.objects.filter(occurrence=occ, channel=channel).order_by("-created_at").first()
+    return last is not None and last.created_at < occ.snoozed_until
 
 
 def process_all(source="COMMAND"):
     total = 0
     for user in get_user_model().objects.filter(is_active=True).iterator():
         try:
-            total += process_user(user, source="LOGIN")
+            total += process_user(user, source="COMMAND")
         except Exception:
             logger.exception("Reminder processing failed for user %s", user.pk)
     ReminderRun.objects.create(user=None, created_count=total, source=source)

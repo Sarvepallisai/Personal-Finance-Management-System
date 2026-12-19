@@ -1,9 +1,11 @@
+import calendar
 import uuid
 from datetime import date
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
+from django.db.models import Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -13,7 +15,18 @@ from . import scheduling, services
 from .forms import BillAmountForm, CommitmentForm, ConfirmPaymentForm, SnoozeForm
 from .models import Category, Commitment, PaymentConfirmation, PaymentOccurrence
 from .status import decorate, needs_confirmation
-from .timetable import build_timetable, parse_month
+from .timetable import build_timetable, parse_month_request, picker_context
+
+
+MORE_FIELDS = ("amount_type", "due_day", "installment_count", "end_date",
+               "payment_method_nickname", "debit_time", "notes")
+
+
+def _more_has_errors(form):
+    if not form.is_bound:
+        return False
+    skip = {"installment_count"} if form.data.get("category") == "LOAN_EMI" else set()
+    return any(name in form.errors for name in MORE_FIELDS if name not in skip)
 
 
 def _commitment_redirect(commitment):
@@ -30,6 +43,16 @@ def commitment_list(request):
     queryset = Commitment.objects.filter(user=request.user)
     if category in Category.values:
         queryset = queryset.filter(category=category)
+    q = " ".join((request.GET.get("q") or "").split())[:60]
+    matches = []
+    if q:
+        queryset = queryset.filter(
+            Q(title__icontains=q) | Q(notes__icontains=q) | Q(payment_method_nickname__icontains=q))
+        matches = list(
+            PaymentOccurrence.objects.for_user(request.user)
+            .filter(is_cancelled=False, title_snapshot__icontains=q).with_paid()
+            .order_by("-due_date", "-id")[:20])
+        decorate(matches, today)
     commitments = list(queryset.order_by("title", "id"))
 
     wanted = {c.pk for c in commitments if c.is_active}
@@ -65,22 +88,25 @@ def commitment_list(request):
         "needs_total": len(needs),
         "category": category,
         "categories": Category.choices,
+        "q": q,
+        "matches": matches,
     })
 
 
 @login_required
 @require_http_methods(["GET", "POST"])
 def commitment_new(request):
-    initial = {}
+    initial = {"start_date": timezone.localdate()}
     chosen = request.GET.get("category")
     if chosen in Category.values:
         initial["category"] = chosen
+        initial["amount_type"] = {"CREDIT_CARD": "UNKNOWN", "UTILITY": "ESTIMATED"}.get(chosen, "FIXED")
     form = CommitmentForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         commitment = services.save_commitment(form, request.user)
         messages.success(request, _("Saved. Your payment schedule has been created."))
         return _commitment_redirect(commitment)
-    return render(request, "payments/commitment_form.html", {"form": form})
+    return render(request, "payments/commitment_form.html", {"form": form, "more_open": _more_has_errors(form)})
 
 
 @login_required
@@ -92,7 +118,8 @@ def commitment_edit(request, pk):
         services.save_commitment(form, request.user)
         messages.success(request, _("Changes saved for future payments."))
         return _commitment_redirect(commitment)
-    return render(request, "payments/commitment_form.html", {"form": form, "commitment": commitment})
+    return render(request, "payments/commitment_form.html", {
+        "form": form, "commitment": commitment, "more_open": _more_has_errors(form)})
 
 
 @login_required
@@ -235,19 +262,55 @@ def confirmation_undo(request, pk):
 
 
 # --------------------------------------------------------------- schedule
-@login_required
-def schedule(request):
-    today = timezone.localdate()
-    year, month = parse_month(request.GET.get("month"), today)
-    last_day = scheduling.clamp_day(year, month, 31)
-    services.ensure_occurrences(request.user, through=last_day, today=today)
-    data = build_timetable(request.user, year, month, today)
+def _month_context(request, today):
+    year, month = parse_month_request(request.GET, today)
     prev_year, prev_month = scheduling.shift_month(year, month, -1)
     next_year, next_month = scheduling.shift_month(year, month, 1)
-    return render(request, "payments/schedule.html", {
-        "tt": data,
+    context = {
         "month_date": date(year, month, 1),
         "prev_month": f"{prev_year:04d}-{prev_month:02d}",
         "next_month": f"{next_year:04d}-{next_month:02d}",
         "is_current": (year, month) == (today.year, today.month),
-    })
+    }
+    context.update(picker_context(year, month, today))
+    return year, month, context
+
+
+@login_required
+def schedule(request):
+    today = timezone.localdate()
+    year, month, context = _month_context(request, today)
+    services.ensure_occurrences(request.user, through=scheduling.clamp_day(year, month, 31), today=today)
+    context["tt"] = build_timetable(request.user, year, month, today)
+    return render(request, "payments/schedule.html", context)
+
+
+@login_required
+def calendar_view(request):
+    today = timezone.localdate()
+    year, month, context = _month_context(request, today)
+    services.ensure_occurrences(request.user, through=scheduling.clamp_day(year, month, 31), today=today)
+    tt = build_timetable(request.user, year, month, today)
+    by_day = {g["date"].day: g for g in tt["groups"]}
+    weeks = []
+    for week in calendar.Calendar(firstweekday=6).monthdayscalendar(year, month):
+        cells = []
+        for day in week:
+            if not day:
+                cells.append(None)
+                continue
+            group = by_day.get(day)
+            tone = ""
+            if group:
+                items = group["items"]
+                if any(o.status.needs_attention for o in items):
+                    tone = "needs"
+                elif all(o.settlement_code in ("PAID", "NONE") for o in items):
+                    tone = "paid"
+                else:
+                    tone = "upcoming"
+            cells.append({"day": day, "date": date(year, month, day), "group": group, "tone": tone,
+                          "is_today": date(year, month, day) == today})
+        weeks.append(cells)
+    context.update({"tt": tt, "weeks": weeks, "weekday_order": [6, 0, 1, 2, 3, 4, 5]})
+    return render(request, "payments/calendar.html", context)

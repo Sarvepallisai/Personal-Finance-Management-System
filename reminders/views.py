@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import BooleanField, Case, Q, Value, When
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -14,9 +14,10 @@ from django.views.decorators.http import require_http_methods, require_POST
 from accounts.models import Profile
 from payments import services as payment_services
 from payments.forms import SnoozeForm
-from payments.models import Commitment
+from payments.models import Commitment, PaymentOccurrence
 
 from . import services
+from .context import actionable_occurrences
 from .forms import ProfileForm, RulesForm, initial_from, save_rules
 from .models import Notification, ReminderRun, ReminderSetting
 
@@ -24,9 +25,14 @@ from .models import Notification, ReminderRun, ReminderSetting
 # ------------------------------------------------------- notifications
 @login_required
 def notification_list(request):
-    queryset = Notification.objects.filter(user=request.user, channel="IN_APP")
+    channel = request.GET.get("channel")
+    if channel not in ("IN_APP", "EMAIL", "SMS_SIM"):
+        channel = "IN_APP"
+    queryset = Notification.objects.filter(user=request.user, channel=channel).select_related("occurrence").annotate(
+        actionable=Case(When(occurrence_id__in=actionable_occurrences(request.user), then=Value(True)),
+                        default=Value(False), output_field=BooleanField()))
     page = Paginator(queryset, 30).get_page(request.GET.get("page"))
-    return render(request, "reminders/notification_list.html", {"page": page})
+    return render(request, "reminders/notification_list.html", {"page": page, "channel": channel})
 
 
 @login_required
@@ -49,20 +55,21 @@ def notifications_read_all(request):
 @login_required
 @require_POST
 def snooze(request, pk):
+    occ = get_object_or_404(PaymentOccurrence, pk=pk, user=request.user)  # 404 for other people's payments
     form = SnoozeForm(request.POST)
     if form.is_valid():
         until = payment_services.snooze_until_for(form.cleaned_data["when"])
         try:
-            payment_services.snooze_occurrence(request.user, pk, until)
+            payment_services.snooze_occurrence(request.user, occ.pk, until)
         except ValidationError as exc:
             messages.error(request, " ".join(exc.messages))
         else:
             messages.success(request, _("Reminders paused. The due date has not changed."))
     else:
-        payment_services.snooze_occurrence  # keeps ownership errors explicit below
-        get_object_or_404(Commitment.objects.none().model.objects.none() or Commitment, pk=0) if False else None
+        messages.error(request, _("Choose when to be reminded."))
     target = request.POST.get("next") or ""
-    if not (target and url_has_allowed_host_and_scheme(target, allowed_hosts={request.get_host()})):
+    if not (target and url_has_allowed_host_and_scheme(
+            target, allowed_hosts={request.get_host()}, require_https=request.is_secure())):
         target = reverse("reports:dashboard")
     return redirect(target)
 

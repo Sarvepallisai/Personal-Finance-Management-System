@@ -23,8 +23,8 @@ def initial_from(setting):
 
 class RulesForm(PFFormMixin, forms.Form):
     days_before = forms.CharField(
-        label=_("Remind me this many days before"), required=False,
-        help_text=_("Numbers separated by commas, for example 7, 3, 1. Leave blank for none."),
+        label=_("Days before payment"), required=False,
+        help_text=_("Example: 7, 3, 1 sends reminders seven, three and one day before payment. Leave blank for none."),
     )
     remind_on_due_day = forms.BooleanField(label=_("Remind me on the due date"), required=False)
     overdue_first_day = forms.IntegerField(label=_("First reminder after the due date (days)"), min_value=1, max_value=30)

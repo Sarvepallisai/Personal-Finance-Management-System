@@ -201,3 +201,25 @@ if "reminders.middleware.LazyReminderMiddleware" not in MIDDLEWARE:
 if "reminders.context.bell" not in TEMPLATES[0]["OPTIONS"]["context_processors"]:
     TEMPLATES[0]["OPTIONS"]["context_processors"].append("reminders.context.bell")
 # <<< PFMS REMINDERS <<<
+
+
+# >>> PFMS V1.1 (managed block) >>>
+import os as _os11
+
+# Local-only by default. Add hosts in .env as ALLOWED_HOSTS=host1,host2 if you ever need to.
+ALLOWED_HOSTS = [h.strip() for h in _os11.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,[::1]").split(",") if h.strip()]
+SECURE_CONTENT_TYPE_NOSNIFF = True
+X_FRAME_OPTIONS = "DENY"
+SECURE_REFERRER_POLICY = "same-origin"
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 14
+DATA_UPLOAD_MAX_MEMORY_SIZE = 262144
+# Set PFMS_HTTPS=true in .env only if you serve PFMS over HTTPS.
+if _os11.getenv("PFMS_HTTPS", "false").lower() == "true":
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+if "core.middleware.SecurityHeadersMiddleware" not in MIDDLEWARE:
+    MIDDLEWARE.append("core.middleware.SecurityHeadersMiddleware")
+# <<< PFMS V1.1 <<<
+
+# PFMS form recovery (CSRF validation remains enabled).
+CSRF_FAILURE_VIEW = "core.views.csrf_failure"

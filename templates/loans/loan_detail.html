@@ -25,6 +25,10 @@
   <div class="pf-card pf-stat"><span>{% trans "Remaining scheduled installments" %}</span><strong>{{ s.remaining_amount|inr }}</strong></div>
   <div class="pf-card pf-stat"><span>{% trans "Confirmed paid so far" %}</span><strong class="pf-green">{{ s.paid_amount|inr }}</strong></div>
 </div>
+{% if s.first_due_date %}<div class="pf-loan-dates pf-mb">
+  <span>{% trans "First installment" %} <strong>{{ s.first_due_date|date:"j M Y" }}</strong></span>
+  <span>{% trans "Last installment" %} <strong>{{ s.last_due_date|date:"j M Y" }}</strong></span>
+</div>{% endif %}
 <p class="pf-muted">{% trans "These figures count scheduled installments only. They are not your outstanding loan balance." %}</p>
 
 {% if s.earlier_count and loan.is_active %}

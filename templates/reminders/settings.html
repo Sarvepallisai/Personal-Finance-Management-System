@@ -4,6 +4,12 @@
 <div class="pf-page-head"><h1 class="pf-h1">{% trans "Settings" %}</h1></div>
 
 <section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Account and data" %}</h2>
+  <p class="pf-muted">{% trans "Contact details, password, data download, sample data and deletion." %}</p>
+  <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'accounts:manage' %}"><i class="bi bi-person-gear" aria-hidden="true"></i> {% trans "Account and data" %}</a>
+</section>
+
+<section class="pf-card pf-form pf-section">
   <h2 class="pf-h2">{% trans "Your profile" %}</h2>
   <form method="post" action="{% url 'reminders:settings_profile' %}" novalidate data-once>
     {% csrf_token %}
@@ -25,8 +31,8 @@
 
 <section class="pf-card pf-form pf-section">
   <h2 class="pf-h2">{% trans "Run reminders now" %}</h2>
-  <p class="pf-muted">{% trans "Reminders are created when you open PFMS and when you run python manage.py process_reminders. Background reminders work only while a scheduler or that command is running on this computer." %}</p>
-  <p class="pf-muted">{% trans "Local demo mode: emails are saved in the sent_emails folder, and SMS messages are written to sent_sms/sms_log.txt and printed in the server terminal." %}</p>
+  <p class="pf-muted">{% trans "Reminders are checked when you open PFMS or click the button below. Background reminders require a running scheduler on this computer." %}</p>
+  <p class="pf-muted">{% trans "Demo mode: email and SMS reminders are saved on this computer. No real messages are sent." %}</p>
   <p class="pf-muted">{% if last_run %}{% blocktrans with t=last_run.ran_at|date:"j M Y, g:i A" %}Last reminder run: {{ t }}{% endblocktrans %}{% else %}{% trans "No reminder run recorded yet." %}{% endif %}</p>
   <form method="post" action="{% url 'reminders:process_now' %}" data-once>{% csrf_token %}<button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline"><i class="bi bi-bell"></i> {% trans "Run reminders now" %}</button></form>
 </section>

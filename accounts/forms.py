@@ -48,7 +48,7 @@ class RegistrationForm(PFFormMixin, forms.Form):
     )
     mobile = forms.CharField(
         label=_("Mobile number"), required=False, max_length=20,
-        widget=forms.TextInput(attrs={"autocomplete": "tel", "inputmode": "tel", "placeholder": "98765 43210"}),
+        widget=forms.TextInput(attrs={"autocomplete": "tel", "inputmode": "tel"}),
     )
     password1 = forms.CharField(
         label=_("Password"), strip=False,
@@ -179,3 +179,77 @@ class ForgotPasswordForm(PFFormMixin, forms.Form):
 
 class PFSetPasswordForm(PFFormMixin, SetPasswordForm):
     pass
+
+
+# ------------------------------------------------------------ account management
+from django.contrib.auth.forms import PasswordChangeForm  # noqa: E402
+
+
+class PFPasswordChangeForm(PFFormMixin, PasswordChangeForm):
+    pass
+
+
+class ReauthForm(PFFormMixin, forms.Form):
+    # Sensitive actions ask for the current password again.
+    password = forms.CharField(
+        label=_("Your current password"), strip=False, widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
+    )
+
+    def __init__(self, user, request=None, *args, **kwargs):
+        self.user, self.request = user, request
+        super().__init__(*args, **kwargs)
+
+    def clean_password(self):
+        key = f"reauth-{self.user.pk}"
+        if throttle.is_blocked(key, self.request):
+            raise ValidationError(_("Too many failed attempts. Please wait 15 minutes and try again."))
+        password = self.cleaned_data["password"]
+        if not self.user.check_password(password):
+            throttle.register_failure(key, self.request)
+            raise ValidationError(_("That password is not correct."))
+        throttle.clear(key, self.request)
+        return password
+
+
+class ConfirmWordForm(ReauthForm):
+    confirm_text = forms.CharField(label=_("Type DELETE to confirm"), max_length=10)
+
+    def clean_confirm_text(self):
+        if self.cleaned_data["confirm_text"].strip() != "DELETE":
+            raise ValidationError(_("Type the word DELETE exactly."))
+        return "DELETE"
+
+
+class ContactForm(ReauthForm):
+    email = forms.EmailField(label=_("Email address"), required=False, max_length=254)
+    mobile = forms.CharField(label=_("Mobile number"), required=False, max_length=20)
+
+    def clean_email(self):
+        try:
+            value = normalize_email(self.cleaned_data.get("email"))
+        except ValidationError:
+            raise ValidationError(_("Enter a valid email address."))
+        if value and Profile.objects.filter(email_normalized=value).exclude(user=self.user).exists():
+            raise ValidationError(_("An account with this email already exists."))
+        return value
+
+    def clean_mobile(self):
+        value = normalize_mobile(self.cleaned_data.get("mobile"))
+        if value and Profile.objects.filter(mobile=value).exclude(user=self.user).exists():
+            raise ValidationError(_("An account with this mobile number already exists."))
+        return value
+
+    def clean(self):
+        cleaned = super().clean()
+        if not cleaned.get("email") and not cleaned.get("mobile") and not self.has_error("email") and not self.has_error("mobile"):
+            raise ValidationError(_("Enter an email address or a mobile number."))
+        return cleaned
+
+    def save(self):
+        with transaction.atomic():
+            profile = Profile.objects.select_for_update().get(user=self.user)
+            profile.email_normalized = self.cleaned_data["email"]
+            profile.mobile = self.cleaned_data["mobile"]
+            profile.save()
+            self.user.email = self.cleaned_data["email"] or ""
+            self.user.save(update_fields=["email"])

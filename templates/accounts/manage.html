@@ -1,0 +1,72 @@
+{% extends "base_app.html" %}{% load i18n static %}
+{% block title %}{% trans "Account and data" %}{% endblock %}
+{% block content %}
+<a class="pf-back" href="{% url 'reminders:settings' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i> {% trans "Settings" %}</a>
+<div class="pf-page-head"><h1 class="pf-h1">{% trans "Account and data" %}</h1></div>
+
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Contact details" %}</h2>
+  <p class="pf-muted">{% trans "You can use either one to sign in. PFMS does not verify these details." %}</p>
+  <form method="post" action="{% url 'accounts:contact' %}" novalidate data-once>
+    {% csrf_token %}
+    {% include "accounts/_form_errors.html" with form=contact_form %}
+    {% include "accounts/_field.html" with field=contact_form.email optional=True %}
+    {% include "accounts/_field.html" with field=contact_form.mobile optional=True %}
+    {% include "accounts/_password_field.html" with field=contact_form.password %}
+    <button type="submit" class="btn pf-btn pf-btn-primary pf-btn-inline">{% trans "Save changes" %}</button>
+  </form>
+</section>
+
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Change password" %}</h2>
+  <form method="post" action="{% url 'accounts:password' %}" novalidate data-once>
+    {% csrf_token %}
+    {% include "accounts/_form_errors.html" with form=password_form %}
+    {% include "accounts/_password_field.html" with field=password_form.old_password %}
+    {% include "accounts/_password_field.html" with field=password_form.new_password1 %}
+    {% include "accounts/_password_field.html" with field=password_form.new_password2 %}
+    <button type="submit" class="btn pf-btn pf-btn-primary pf-btn-inline">{% trans "Change password" %}</button>
+  </form>
+</section>
+
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Your data" %}</h2>
+  <p class="pf-muted">{% trans "Download everything PFMS stores about you as a file. Your password is never included." %}</p>
+  <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'accounts:export_json' %}"><i class="bi bi-download" aria-hidden="true"></i> {% trans "Download my data" %}</a>
+</section>
+
+<section class="pf-card pf-form pf-section">
+  <h2 class="pf-h2">{% trans "Sample data" %}</h2>
+  <p class="pf-muted">{% trans "Add example payments to try PFMS. They are marked as samples and can be removed at any time." %}</p>
+  {% if has_sample %}
+  <form method="post" action="{% url 'accounts:sample_remove' %}" data-once data-confirm="{% trans 'Remove the sample payments and their history?' %}">{% csrf_token %}<button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Remove sample data" %}</button></form>
+  {% else %}
+  <form method="post" action="{% url 'accounts:sample_add' %}" data-once>{% csrf_token %}<button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Add sample data" %}</button></form>
+  {% endif %}
+</section>
+
+<section class="pf-card pf-form pf-section pf-danger">
+  <h2 class="pf-h2">{% trans "Delete all my payments" %}</h2>
+  <p class="pf-muted">{% trans "This permanently deletes every payment, confirmation, reminder and notification. Your account stays. Download your data first if you may need it." %}</p>
+  <form method="post" action="{% url 'accounts:clear_data' %}" novalidate data-once>
+    {% csrf_token %}
+    {% include "accounts/_form_errors.html" with form=clear_form %}
+    {% include "accounts/_password_field.html" with field=clear_form.password %}
+    {% include "accounts/_field.html" with field=clear_form.confirm_text %}
+    <button type="submit" class="btn pf-btn pf-btn-danger pf-btn-inline">{% trans "Delete all my payments" %}</button>
+  </form>
+</section>
+
+<section class="pf-card pf-form pf-section pf-danger">
+  <h2 class="pf-h2">{% trans "Delete my account" %}</h2>
+  <p class="pf-muted">{% trans "This permanently deletes your account and all of your data. It cannot be undone." %}</p>
+  <form method="post" action="{% url 'accounts:delete_account' %}" novalidate data-once>
+    {% csrf_token %}
+    {% include "accounts/_form_errors.html" with form=delete_form %}
+    {% include "accounts/_password_field.html" with field=delete_form.password %}
+    {% include "accounts/_field.html" with field=delete_form.confirm_text %}
+    <button type="submit" class="btn pf-btn pf-btn-danger pf-btn-inline">{% trans "Delete my account" %}</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/auth.js' %}" defer></script>{% endblock %}

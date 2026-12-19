@@ -29,4 +29,6 @@ def loan_summary(commitment, today=None):
         "earlier_count": len(earlier),
         "next_due": next((o for o in open_items), None),
         "finished": total > 0 and completed >= total,
+        "first_due_date": occurrences[0].due_date if occurrences else None,
+        "last_due_date": occurrences[-1].due_date if occurrences else None,
     }

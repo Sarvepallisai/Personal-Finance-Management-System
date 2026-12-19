@@ -46,3 +46,6 @@ body { font-family: var(--pf-font); background: var(--pf-bg); color: var(--pf-ch
 .pf-lang { display: inline-flex; background: #fff; border: 1px solid var(--pf-border); border-radius: 999px; padding: 4px; gap: 2px; }
 .pf-lang button { border: 0; background: transparent; min-height: 44px; padding: 0 16px; border-radius: 999px; font-weight: 600; color: var(--pf-muted); font-family: inherit; }
 .pf-lang button[aria-current="true"] { background: var(--pf-charcoal); color: #fff; }
+
+.pf-skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--pf-charcoal); color: #fff; padding: 10px 16px; border-radius: 10px; }
+.pf-skip:focus { left: 8px; }

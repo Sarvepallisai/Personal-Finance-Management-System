@@ -124,3 +124,41 @@ a.pf-row:hover { background: var(--pf-bg); color: var(--pf-charcoal); }
   .pf-row-amount { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px; text-align: left; width: 100%; padding-left: 58px; }
   .pf-h1 { font-size: 1.4rem; }
 }
+
+.pf-more { margin: 4px 0 18px; border: 1px solid var(--pf-border); border-radius: 12px; padding: 4px 16px 8px; background: var(--pf-bg); }
+.pf-more > summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; font-weight: 700; }
+a:focus-visible, button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid rgba(32, 38, 36, .45); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+.pf-picker { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; }
+.pf-picker select { min-height: 44px; border-radius: 12px; border: 1.5px solid var(--pf-border); padding: 0 10px; background: #fff; font-family: inherit; }
+.pf-picker button { min-height: 44px; }
+.pf-tabs { display: flex; gap: 8px; margin: 0 0 14px; }
+.pf-search { display: flex; gap: 8px; margin-top: 18px; }
+.pf-search input { flex: 1; }
+.pf-cal { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 4px; }
+.pf-cal th { text-align: center; font-size: .8rem; color: var(--pf-muted); padding: 6px 0; }
+.pf-cal td { vertical-align: top; height: 86px; background: #fff; border: 1px solid var(--pf-border); border-radius: 10px; padding: 6px; font-size: .78rem; overflow: hidden; }
+.pf-cal td.is-empty { background: transparent; border-color: transparent; }
+.pf-cal td.is-today { border-color: var(--pf-charcoal); border-width: 2px; }
+.pf-cal .d { font-weight: 800; font-size: .9rem; display: block; }
+.pf-cal .amt { font-weight: 800; display: block; margin-top: 2px; }
+.pf-cal .cnt { color: var(--pf-muted); display: block; }
+.pf-cal td.has-needs { background: var(--pf-red-pale); }
+.pf-cal td.has-paid { background: var(--pf-green-pale); }
+.pf-cal td.has-upcoming { background: var(--pf-amber-pale); }
+@media (max-width: 575px) { .pf-cal td { height: 64px; padding: 3px; font-size: .68rem; } .pf-cal .cnt { display: none; } }
+.pf-insights { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.pf-insights li { display: flex; gap: 10px; align-items: flex-start; }
+.pf-insights i { color: var(--pf-green); margin-top: 3px; }
+.pf-danger { border-color: #FECACA; }
+.pf-btn-danger { background: var(--pf-red); border: 1px solid var(--pf-red); color: #fff; }
+.pf-btn-danger:hover, .pf-btn-danger:focus { background: #B91C1C; border-color: #B91C1C; color: #fff; }
+.pf-print-link { display: inline-flex; }
+
+.pf-loan-preview { display: flex; flex-wrap: wrap; gap: 16px 32px; background: var(--pf-bg); }
+.pf-loan-preview > div { display: grid; gap: 4px; }
+.pf-loan-preview span { color: var(--pf-muted); font-size: .85rem; }
+.pf-loan-preview strong { font-size: 1.1rem; }
+
+.pf-loan-dates { display: flex; flex-wrap: wrap; gap: 10px 32px; padding: 12px 0; color: var(--pf-muted); }
+.pf-loan-dates strong { color: var(--pf-charcoal); margin-inline-start: 4px; }

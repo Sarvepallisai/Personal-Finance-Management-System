@@ -3,6 +3,7 @@
   if (!node) { return; }
   var data = JSON.parse(node.textContent);
   var font = getComputedStyle(document.body).fontFamily;
+  var motion = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? 0 : 250;
   var nf = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
   function rupees(v) { return "\u20B9" + nf.format(v); }
   function trim(n) { return String(Math.round(n * 100) / 100); }
@@ -64,11 +65,40 @@
           ctx.save();
           ctx.fillStyle = "#EEF0F3";
           labels.forEach(function (_l, i) {
+            var d = data.days[i];
+            if ((state.date !== "all" && state.date !== d.date) || (d.unknown && !d.total)) { return; }
             var cx = x.getPixelForValue(i);
             ctx.beginPath();
             if (ctx.roundRect) { ctx.roundRect(cx - w / 2, area.top, w, area.bottom - area.top, 10); }
             else { ctx.rect(cx - w / 2, area.top, w, area.bottom - area.top); }
             ctx.fill();
+          });
+          ctx.restore();
+        }
+      };
+      var barLabels = {
+        id: "barAmounts",
+        afterDatasetsDraw: function (chart) {
+          var ctx = chart.ctx, area = chart.chartArea, x = chart.scales.x, y = chart.scales.y;
+          var spacing = x.width / labels.length;
+          ctx.save();
+          ctx.fillStyle = "#334155";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "bottom";
+          ctx.font = "600 11px " + font;
+          data.days.forEach(function (d, i) {
+            if (state.date !== "all" && state.date !== d.date) { return; }
+            var value = keys.reduce(function (sum, key) { return sum + (state.show[key] ? d[key] : 0); }, 0);
+            if (!value && d.total && !d.unknown) { return; }
+            var label = (value || !d.unknown ? rupees(value) : "") + (d.unknown ? (value ? " + ?" : "?") : "");
+            if (ctx.measureText(label).width > spacing - 4 && value) {
+              label = "₹" + short(value) + (d.unknown ? "+?" : "");
+            }
+            // Exact amounts always remain in the accessible details list.
+            if (ctx.measureText(label).width > spacing - 2 && state.date === "all") { return; }
+            var cx = x.getPixelForValue(i);
+            var cy = Math.max(area.top - 2, y.getPixelForValue(value) - 4);
+            ctx.fillText(label, cx, cy);
           });
           ctx.restore();
         }
@@ -83,7 +113,7 @@
           })
         },
         options: {
-          responsive: true, maintainAspectRatio: false, animation: { duration: 250 },
+          responsive: true, maintainAspectRatio: false, animation: { duration: motion }, layout: { padding: { top: 18 } },
           scales: {
             x: { stacked: true, grid: { display: false }, ticks: { color: "#64748B", font: { family: font } } },
             y: { stacked: true, min: 0, max: data.axisMax, border: { display: false }, grid: { color: "#EEF0F3" },
@@ -94,7 +124,7 @@
             tooltip: { callbacks: { label: function (c) { return c.dataset.label + ": " + rupees(c.raw); } } }
           }
         },
-        plugins: [track]
+        plugins: [track, barLabels]
       });
     }
   }
@@ -180,7 +210,7 @@
               datasets: [{ data: cats.map(function (c) { return c.amount; }), backgroundColor: cats.map(function (c) { return c.color; }),
                            borderColor: "#FFFFFF", borderWidth: 3, hoverOffset: 8 }] },
       options: {
-        responsive: true, maintainAspectRatio: false, cutout: "58%", layout: { padding: 14 }, animation: { duration: 250 },
+        responsive: true, maintainAspectRatio: false, cutout: "58%", layout: { padding: 14 }, animation: { duration: motion },
         plugins: { legend: { display: false },
                    tooltip: { callbacks: { label: function (c) { var k = cats[c.dataIndex]; return c.label + ": " + rupees(k.amount) + " (" + k.percent + "%)"; } } } },
         onHover: function (_e, active) {

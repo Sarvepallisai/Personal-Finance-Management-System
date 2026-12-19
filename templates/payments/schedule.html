@@ -3,13 +3,13 @@
 {% block content %}
 <div class="pf-page-head">
   <h1 class="pf-h1">{% trans "Monthly schedule" %}</h1>
-  <div class="pf-monthnav">
-    <a class="pf-icon-btn" href="?month={{ prev_month }}" aria-label="{% trans 'Previous month' %}"><i class="bi bi-chevron-left"></i></a>
-    <strong>{{ month_date|date:"F Y" }}</strong>
-    <a class="pf-icon-btn" href="?month={{ next_month }}" aria-label="{% trans 'Next month' %}"><i class="bi bi-chevron-right"></i></a>
-    {% if not is_current %}<a class="pf-link-soft" href="{% url 'payments:schedule' %}">{% trans "This month" %}</a>{% endif %}
-  </div>
+  {% include "payments/_plan_tools.html" %}
 </div>
+<nav class="pf-tabs" aria-label="{% trans 'View' %}">
+  <a class="pf-chip active" aria-current="page" href="{% url 'payments:schedule' %}?month={{ month_date|date:'Y-m' }}">{% trans "List" %}</a>
+  <a class="pf-chip" href="{% url 'payments:calendar' %}?month={{ month_date|date:'Y-m' }}">{% trans "Calendar" %}</a>
+</nav>
+<div class="pf-mb">{% include "payments/_month_nav.html" %}</div>
 
 <div class="pf-stats">
   <div class="pf-card pf-stat"><span>{% trans "Scheduled this month" %}</span><strong>{{ tt.totals.scheduled|inr }}</strong>{% if tt.totals.estimated %}<em>{% blocktrans with e=tt.totals.estimated|inr %}includes {{ e }} estimated{% endblocktrans %}</em>{% endif %}</div>
@@ -29,7 +29,8 @@
 <section class="pf-section">
   <div class="pf-daygroup-head">
     <h2 class="pf-h2">{{ g.date|date:"l, j F" }}</h2>
-    <div class="pf-daygroup-total"><strong>{{ g.scheduled|inr }}</strong><span>{% blocktrans with c=g.cumulative|inr %}Needed by this date: {{ c }}{% endblocktrans %}</span></div>
+    <div class="pf-daygroup-total"><strong>{% include "payments/_day_amount.html" %}</strong><span>{% blocktrans with c=g.cumulative|inr %}Needed by this date: {{ c }}{% endblocktrans %}</span>
+      <span>{% blocktrans with c=g.cumulative_remaining|inr %}Still to arrange by this date: {{ c }}{% endblocktrans %}</span></div>
   </div>
   <div class="pf-card pf-list">{% for o in g.items %}{% include "payments/_occurrence_row.html" with o=o show_seq=True %}{% endfor %}</div>
 </section>

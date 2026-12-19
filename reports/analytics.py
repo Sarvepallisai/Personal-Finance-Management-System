@@ -1,5 +1,5 @@
 import math
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 from django.utils.formats import date_format
@@ -28,7 +28,9 @@ def greeting(hour):
         return _("Good morning")
     if hour < 17:
         return _("Good afternoon")
-    return _("Good evening")
+    if hour < 21:
+        return _("Good evening")
+    return _("Good night")
 
 
 def nice_axis(max_value, ticks=4):
@@ -171,3 +173,32 @@ def forecast(user, today, months=6):
     for row in result:
         row["total"] = row["fixed"] + row["estimated"]
     return result
+
+
+def insights(user, today, data, attention=None):
+    # Plain facts from your own entries. Nothing is guessed or predicted.
+    tt = data["tt"]
+    rows = list(
+        PaymentOccurrence.objects.for_user(user)
+        .filter(is_cancelled=False, due_date__range=(today, today + timedelta(days=29))).with_paid()
+    )
+    decorate(rows, today)
+    open_rows = [o for o in rows if o.settlement_code in ("UNPAID", "PARTIAL")]
+    known = [o for o in open_rows if o.remaining is not None]
+    attention = attention if attention is not None else attention_items(user, today)
+    month_items = [o for g in tt["groups"] for o in g["items"] if o.expected_amount]
+    busiest = max(tt["groups"], key=lambda g: g["scheduled"], default=None)
+    largest = max(month_items, key=lambda o: o.expected_amount, default=None)
+    scheduled = tt["totals"]["scheduled"]
+    return {
+        "next7": sum((o.remaining for o in known if o.due_date <= today + timedelta(days=6)), ZERO),
+        "next30": sum((o.remaining for o in known), ZERO),
+        "unknown30": sum(1 for o in open_rows if o.expected_amount is None),
+        "overdue_total": sum((o.remaining for o in attention if o.remaining is not None), ZERO),
+        "overdue_count": len(attention),
+        "busiest": busiest if busiest and busiest["scheduled"] > 0 else None,
+        "largest": largest,
+        "top_category": data["categories"][0] if data["categories"] else None,
+        "paid_percent": int(tt["totals"]["paid"] * 100 / scheduled) if scheduled > 0 else None,
+        "has_any": bool(known or attention or month_items),
+    }

@@ -1,6 +1,6 @@
 from django import template
 
-from core.formatting import format_inr
+from core.formatting import format_inr, format_inr_short
 
 register = template.Library()
 
@@ -21,3 +21,8 @@ def inr(value):
 @register.filter
 def category_icon(code):
     return CATEGORY_ICONS.get(code, "wallet2")
+
+
+@register.filter
+def inr_short(value):
+    return format_inr_short(value)

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 </head>
 <body>
+<a class="pf-skip" href="#main">{% trans "Skip to main content" %}</a>
 {% with section=request.resolver_match.app_name name=request.resolver_match.url_name %}
 <div class="pf-shell">
   <aside class="pf-sidebar" aria-label="{% trans 'Main navigation' %}">
@@ -23,7 +24,7 @@
       <div><div class="pf-brand-name">PFMS</div><div class="pf-brand-tag">{% trans "Plan. Remind. Confirm." %}</div></div>
     </div>
     <nav class="pf-nav">
-      <a class="pf-nav-link{% if name == 'dashboard' %} active{% endif %}" href="{% url 'reports:dashboard' %}"><i class="bi bi-house-door"></i><span>{% trans "Home" %}</span></a>
+      <a class="pf-nav-link{% if name == 'dashboard' %} active{% endif %}"{% if name == 'dashboard' %} aria-current="page"{% endif %} href="{% url 'reports:dashboard' %}"><i class="bi bi-house-door"></i><span>{% trans "Home" %}</span></a>
       <a class="pf-nav-link{% if section == 'payments' %} active{% endif %}" href="{% url 'payments:commitment_list' %}"><i class="bi bi-wallet2"></i><span>{% trans "Payments" %}</span></a>
       <a class="pf-nav-link{% if section == 'loans' %} active{% endif %}" href="{% url 'loans:loan_list' %}"><i class="bi bi-bank"></i><span>{% trans "Loans" %}</span></a>
       <a class="pf-nav-link{% if name == 'reports' %} active{% endif %}" href="{% url 'reports:reports' %}"><i class="bi bi-bar-chart"></i><span>{% trans "Reports" %}</span></a>
@@ -43,7 +44,7 @@
             <form method="post" action="{% url 'reminders:notification_open' n.pk %}">{% csrf_token %}
               <button type="submit" class="pf-note{% if not n.read_at %} unread{% endif %}"><strong>{{ n.title }}</strong><span>{{ n.created_at|date:"j M, g:i A" }}</span></button>
             </form>
-            {% empty %}<p class="pf-muted pf-pad">{% trans "No notifications yet." %}</p>{% endfor %}
+            {% empty %}<p class="pf-muted pf-pad">{% trans "No active reminders." %}</p>{% endfor %}
             <a class="pf-menu-item pf-menu-link" href="{% url 'reminders:notifications' %}">{% trans "See all" %}</a>
           </div>
         </details>
@@ -51,13 +52,14 @@
           <summary class="pf-avatar" aria-label="{% trans 'Account menu' %}">{{ user.first_name|default:"?"|slice:":1"|upper }}</summary>
           <div class="pf-menu-panel">
             <div class="pf-menu-name">{{ user.first_name }}</div>
+            <a class="pf-menu-item pf-menu-link" href="{% url 'accounts:manage' %}"><i class="bi bi-person-gear" aria-hidden="true"></i>&nbsp;{% trans "Account and data" %}</a>
             <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="pf-menu-item"><i class="bi bi-box-arrow-right"></i> {% trans "Sign out" %}</button></form>
           </div>
         </details>
       </div>
     </header>
     <main class="pf-content" id="main">
-      {% if messages %}<div class="pf-messages">{% for m in messages %}<div class="pf-alert {% if m.level_tag == 'success' %}pf-alert-success{% elif m.level_tag == 'error' %}pf-alert-error{% else %}pf-alert-info{% endif %}" role="status"><div>{{ m }}</div></div>{% endfor %}</div>{% endif %}
+      {% if messages %}<div class="pf-messages" aria-live="polite">{% for m in messages %}<div class="pf-alert {% if m.level_tag == 'success' %}pf-alert-success{% elif m.level_tag == 'error' %}pf-alert-error{% else %}pf-alert-info{% endif %}" role="status"><div>{{ m }}</div></div>{% endfor %}</div>{% endif %}
       {% block content %}{% endblock %}
     </main>
   </div>

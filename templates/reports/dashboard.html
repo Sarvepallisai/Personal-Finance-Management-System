@@ -7,12 +7,7 @@
   <a class="btn pf-btn pf-btn-primary pf-btn-inline" href="{% url 'payments:commitment_new' %}"><i class="bi bi-plus-lg"></i> {% trans "Add payment" %}</a>
 </div>
 
-<div class="pf-monthnav pf-mb">
-  <a class="pf-icon-btn" href="?month={{ prev_month }}" aria-label="{% trans 'Previous month' %}"><i class="bi bi-chevron-left"></i></a>
-  <strong>{{ month_date|date:"F Y" }}</strong>
-  <a class="pf-icon-btn" href="?month={{ next_month }}" aria-label="{% trans 'Next month' %}"><i class="bi bi-chevron-right"></i></a>
-  {% if not is_current %}<a class="pf-link-soft" href="{% url 'reports:dashboard' %}">{% trans "This month" %}</a>{% endif %}
-</div>
+<div class="pf-mb">{% include "payments/_month_nav.html" %}</div>
 
 <div class="pf-stats5">
   <div class="pf-card pf-stat"><span>{% trans "Total scheduled" %}</span><strong>{{ data.tt.totals.scheduled|inr }}</strong>
@@ -21,6 +16,8 @@
   <div class="pf-card pf-stat"><span>{% trans "Remaining to confirm" %}</span><strong>{{ data.tt.totals.remaining|inr }}</strong>
     {% if data.tt.totals.unknown_count %}<em>{% blocktrans with n=data.tt.totals.unknown_count %}+ {{ n }} bill(s) with amount to be confirmed{% endblocktrans %}</em>{% endif %}</div>
   <div class="pf-card pf-stat"><span>{% trans "Payments needing attention" %}</span><strong class="{% if attention_count %}pf-red{% endif %}">{{ attention_count }}</strong></div>
+  <div class="pf-card pf-stat"><span>{% trans "Earlier unconfirmed" %}</span><strong>{{ data.tt.previous.remaining_total|inr }}</strong>
+    <em>{% blocktrans with n=data.tt.previous.items|length %}{{ n }} payment(s) from earlier months{% endblocktrans %}</em></div>
   <div class="pf-card pf-stat"><span>{% trans "Next payment" %}</span>
     {% if next_payment %}<strong class="pf-stat-sm">{{ next_payment.title_snapshot }}</strong>
       <em>{{ next_payment.due_date|date:"j M Y" }} · {% if next_payment.expected_amount is None %}{% trans "Amount to be confirmed" %}{% else %}{{ next_payment.remaining|inr }}{% endif %}</em>
@@ -37,6 +34,7 @@
       <button type="button" class="pf-chip active" data-filter="upcoming" aria-pressed="true"><span class="pf-swatch s-amber"></span>{% trans "Upcoming" %}</button>
     </div>
     <div class="pf-chart-box"><canvas id="pf-timeline" role="img" aria-label="{% trans 'Payment timeline' %}"></canvas></div>
+    {% if data.tt.totals.unknown_count %}<p class="pf-muted pf-help">{% trans "? means an amount is pending. It is excluded from chart totals." %}</p>{% endif %}
     <p id="pf-chart-fallback" class="pf-muted" hidden>{% trans "Chart could not be loaded. The details below show the same information." %}</p>
     <div class="pf-dates" role="group" aria-label="{% trans 'Choose a date' %}">
       <button type="button" class="pf-chip active" data-date="all" aria-pressed="true">{% trans "All dates" %}</button>
@@ -46,7 +44,7 @@
     <div class="pf-details">
       {% for g in data.tt.groups %}
       <section data-group="{{ g.date|date:'Y-m-d' }}" class="pf-detail-group">
-        <div class="pf-daygroup-head"><h4 class="pf-h4">{{ g.date|date:"l, j F" }}</h4><strong>{{ g.scheduled|inr }}</strong></div>
+        <div class="pf-daygroup-head"><h4 class="pf-h4">{{ g.date|date:"l, j F" }}</h4><strong>{% include "payments/_day_amount.html" %}</strong></div>
         <div class="pf-list">{% for o in g.items %}<div class="pf-detail-item" data-buckets="{{ o.buckets }}">{% include "payments/_occurrence_row.html" with o=o show_seq=True %}</div>{% endfor %}</div>
       </section>
       {% endfor %}
@@ -77,6 +75,8 @@
     {% endif %}
   </section>
 </div>
+
+{% include "reports/_insights.html" %}
 
 <section class="pf-section">
   <h2 class="pf-h2">{% trans "Needs your confirmation" %}</h2>

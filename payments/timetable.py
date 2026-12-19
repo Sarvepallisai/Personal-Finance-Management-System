@@ -18,6 +18,22 @@ def parse_month(value, today):
     return today.year, today.month
 
 
+def parse_month_request(params, today):
+    # Accepts ?month=YYYY-MM or the month/year pickers (?m=3&y=2026).
+    if params.get("month"):
+        return parse_month(params.get("month"), today)
+    if params.get("m") and params.get("y"):
+        return parse_month(f"{params.get('y')}-{params.get('m')}", today)
+    return today.year, today.month
+
+
+def picker_context(year, month, today):
+    from django.utils.dates import MONTHS
+
+    years = sorted(set(range(max(2000, today.year - 10), today.year + 6)) | {year})
+    return {"month_choices": list(MONTHS.items()), "year_choices": years, "picked_year": year, "picked_month": month}
+
+
 def build_timetable(user, year, month, today=None):
     today = today or timezone.localdate()
     first = date(year, month, 1)
@@ -42,10 +58,12 @@ def build_timetable(user, year, month, today=None):
             group["scheduled"] += occ.expected_amount
             group["paid"] += occ.paid_amount
             group["remaining"] += occ.remaining
-    running = ZERO
+    running = running_left = ZERO
     for group in groups:
         running += group["scheduled"]
-        group["cumulative"] = running
+        running_left += group["remaining"]
+        group["cumulative"] = running  # total scheduled up to and including this date
+        group["cumulative_remaining"] = running_left  # still to arrange and confirm up to this date
 
     totals = {
         "scheduled": sum((g["scheduled"] for g in groups), ZERO),

@@ -1,0 +1,12 @@
+body { font-family: var(--pf-font); color: #202624; margin: 0; background: #fff; }
+.sheet { max-width: 900px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; } h2 { font-size: 1.1rem; margin: 22px 0 6px; }
+.meta, .note { color: #64748B; font-size: .9rem; margin: 4px 0 10px; }
+.bar { margin-bottom: 14px; display: flex; gap: 14px; align-items: center; }
+.bar button { min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: #202624; color: #fff; font-weight: 700; font-family: inherit; }
+table { width: 100%; border-collapse: collapse; }
+.sum td { border: 1px solid #E5E7EB; padding: 10px 14px; } .sum span { display: block; color: #64748B; font-size: .8rem; } .sum strong { font-size: 1.2rem; }
+.grid th, .grid td { border: 1px solid #E5E7EB; padding: 7px 10px; text-align: left; vertical-align: top; font-size: .92rem; }
+.grid th { background: #F7F8FA; } .n { text-align: right !important; } .tick { text-align: center !important; width: 48px; font-size: 1.1rem; }
+tbody { break-inside: avoid; }
+@media print { .noprint { display: none !important; } .sheet { padding: 0; } body { font-size: 11pt; } }

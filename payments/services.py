@@ -150,9 +150,21 @@ def extend_schedule(commitment, through, today=None):
 
 @transaction.atomic
 def ensure_occurrences(user, through=None, today=None):
+    # Only open-ended commitments ever need extending, and only when their last
+    # occurrence is before `through`: one query when everything is up to date.
     today = _today(today)
     through = through or scheduling.default_horizon(today)
-    for commitment in Commitment.objects.filter(user=user, is_active=True):
+    candidates = (
+        Commitment.objects.filter(user=user, is_active=True, installment_count__isnull=True)
+        .exclude(frequency=Frequency.ONE_TIME)
+        .annotate(last_due=Max("occurrences__due_date"))
+    )
+    for commitment in candidates:
+        if commitment.last_due is not None:
+            step = scheduling.STEP_MONTHS[commitment.frequency]
+            year, month = scheduling.shift_month(commitment.last_due.year, commitment.last_due.month, step)
+            if scheduling.clamp_day(year, month, commitment.due_day) > through:
+                continue  # the next occurrence is beyond the horizon: nothing to add
         extend_schedule(commitment, through, today)
 
 
@@ -314,9 +326,10 @@ def snooze_occurrence(user, occurrence_id, until, now=None):
         raise ValidationError(_("Choose a time in the future."))
     if until > now + dt.timedelta(days=30):
         raise ValidationError(_("You can postpone reminders by up to 30 days."))
-    occ = get_object_or_404(PaymentOccurrence, pk=occurrence_id, user=user)
+    occ = get_object_or_404(PaymentOccurrence.objects.select_for_update(), pk=occurrence_id, user=user)
     occ.snoozed_until = until
-    occ.save(update_fields=["snoozed_until"])
+    occ.snooze_count = min(occ.snooze_count + 1, 30000)
+    occ.save(update_fields=["snoozed_until", "snooze_count"])
     return occ
 
 

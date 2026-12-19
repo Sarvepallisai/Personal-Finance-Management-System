@@ -5,641 +5,176 @@ msgstr ""
 "Language: hi\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Home"
-msgstr "होम"
-
-msgid "Payments"
-msgstr "भुगतान"
-
-msgid "Loans"
-msgstr "ऋण"
-
-msgid "Reports"
-msgstr "रिपोर्ट"
-
-msgid "Settings"
-msgstr "सेटिंग्स"
-
-msgid "Main navigation"
-msgstr "मुख्य नेविगेशन"
-
-msgid "Account menu"
-msgstr "खाता मेनू"
-
-msgid "Sign out"
-msgstr "साइन आउट"
-
-msgid "Notifications"
-msgstr "सूचनाएँ"
-
-msgid "No notifications yet."
-msgstr "अभी कोई सूचना नहीं।"
-
-msgid "See all"
-msgstr "सभी देखें"
-
-msgid "Mark all as read"
-msgstr "सभी को पढ़ा हुआ चिह्नित करें"
-
-msgid "Plan. Remind. Confirm."
-msgstr "योजना बनाएँ। याद दिलाएँ। पुष्टि करें।"
-
-msgid "Language"
-msgstr "भाषा"
-
-msgid "Save"
-msgstr "सहेजें"
-
-msgid "Save changes"
-msgstr "बदलाव सहेजें"
-
-msgid "Cancel"
-msgstr "रद्द करें"
-
-msgid "Edit"
-msgstr "संपादित करें"
-
-msgid "Deactivate"
-msgstr "निष्क्रिय करें"
-
-msgid "Reactivate"
-msgstr "फिर से सक्रिय करें"
-
-msgid "Add payment"
-msgstr "भुगतान जोड़ें"
-
-msgid "All"
-msgstr "सभी"
-
-msgid "Close"
-msgstr "बंद करें"
-
-msgid "Undo"
-msgstr "पूर्ववत करें"
-
-msgid "Undone"
-msgstr "पूर्ववत किया गया"
-
-msgid "Paid"
-msgstr "भुगतान किया"
-
-msgid "Upcoming"
-msgstr "आगामी"
-
-msgid "Due today"
-msgstr "आज देय"
-
-msgid "Awaiting confirmation"
-msgstr "पुष्टि की प्रतीक्षा में"
-
-msgid "Partially paid"
-msgstr "आंशिक भुगतान"
-
-msgid "No payment due"
-msgstr "कोई भुगतान देय नहीं"
-
-msgid "Cancelled"
-msgstr "रद्द"
-
-msgid "Needs confirmation"
-msgstr "पुष्टि आवश्यक"
-
-msgid "Needs your confirmation"
-msgstr "आपकी पुष्टि आवश्यक है"
-
-msgid "Amount to be confirmed"
-msgstr "राशि की पुष्टि बाकी"
-
-msgid "To be confirmed"
-msgstr "पुष्टि बाकी"
-
-msgid "Estimated"
-msgstr "अनुमानित"
-
-msgid "Monthly schedule"
-msgstr "मासिक अनुसूची"
-
-msgid "Previous month"
-msgstr "पिछला महीना"
-
-msgid "Next month"
-msgstr "अगला महीना"
-
-msgid "This month"
-msgstr "इस महीने"
-
-msgid "Scheduled this month"
-msgstr "इस महीने निर्धारित"
-
-msgid "Confirmed paid"
-msgstr "पुष्टि किया गया भुगतान"
-
-msgid "Remaining to confirm"
-msgstr "पुष्टि के लिए शेष"
-
-msgid "Amount due"
-msgstr "देय राशि"
-
-msgid "Remaining"
-msgstr "शेष"
-
-msgid "Confirm a payment"
-msgstr "भुगतान की पुष्टि करें"
-
-msgid "Confirm payment"
-msgstr "भुगतान की पुष्टि करें"
-
-msgid "Only confirm money you have actually paid. PFMS never moves money for you."
-msgstr "केवल वही राशि सत्यापित करें जो आपने वास्तव में चुकाई है। PFMS आपके लिए पैसे नहीं भेजता।"
-
-msgid "Confirmation history"
-msgstr "पुष्टि इतिहास"
-
-msgid "No payments confirmed yet."
-msgstr "अभी तक किसी भुगतान की पुष्टि नहीं हुई।"
-
-msgid "Remind me later"
-msgstr "बाद में याद दिलाएँ"
-
-msgid "Pause reminders"
-msgstr "रिमाइंडर रोकें"
-
-msgid "Update bill amount"
-msgstr "बिल राशि अपडेट करें"
-
-msgid "Save bill amount"
-msgstr "बिल राशि सहेजें"
-
-msgid "No payments yet"
-msgstr "अभी कोई भुगतान नहीं"
-
-msgid "Add your first payment"
-msgstr "अपना पहला भुगतान जोड़ें"
-
-msgid "Deactivated payments"
-msgstr "निष्क्रिय भुगतान"
-
-msgid "Deactivated"
-msgstr "निष्क्रिय"
-
-msgid "Next:"
-msgstr "अगला:"
-
-msgid "Paid history"
-msgstr "भुगतान इतिहास"
-
-msgid "Add loan"
-msgstr "ऋण जोड़ें"
-
-msgid "Add a loan"
-msgstr "ऋण जोड़ें"
-
-msgid "No loans yet"
-msgstr "अभी कोई ऋण नहीं"
-
-msgid "Installments"
-msgstr "किस्तें"
-
-msgid "Installment amount"
-msgstr "किस्त राशि"
-
-msgid "Installments remaining"
-msgstr "शेष किस्तें"
-
-msgid "Remaining scheduled installments"
-msgstr "शेष निर्धारित किस्तें"
-
-msgid "Confirmed paid so far"
-msgstr "अब तक पुष्टि किया गया भुगतान"
-
-msgid "All installments paid"
-msgstr "सभी किस्तें चुकाई गईं"
-
-msgid "per month"
-msgstr "प्रति माह"
-
-msgid "These figures count scheduled installments only. They are not your outstanding loan balance."
-msgstr "ये आंकड़े केवल निर्धारित किस्तों को गिनते हैं। ये आपकी बकाया ऋण राशि नहीं हैं।"
-
-msgid "Figures count scheduled installments only. They are not your outstanding loan balance."
-msgstr "आंकड़े केवल निर्धारित किस्तों को गिनते हैं। ये आपकी बकाया ऋण राशि नहीं हैं।"
-
 msgid "%(a)s of %(b)s installments paid"
 msgstr "%(b)s में से %(a)s किस्तें चुकाई गईं"
 
-msgid "Loan / EMI"
-msgstr "ऋण / EMI"
+msgid "%(a)s of %(b)s installments paid (%(p)s%%)"
+msgstr "%(b)s में से %(a)s किस्तें चुकाई गईं (%(p)s%%)"
 
-msgid "Credit card bill"
-msgstr "क्रेडिट कार्ड बिल"
+msgid "%(c)s is the biggest share of this month (%(p)s%%)."
+msgstr "इस महीने सबसे बड़ा हिस्सा %(c)s का है (%(p)s%%)।"
 
-msgid "Rent"
-msgstr "किराया"
+msgid "%(count)s earlier installments were marked as paid."
+msgstr "%(count)s पिछली किस्तें चुकाई हुई चिह्नित की गईं।"
 
-msgid "Utility bill"
-msgstr "उपयोगिता बिल"
+msgid "%(n)s bill(s) have an amount to be confirmed and are not included in the totals."
+msgstr "%(n)s बिल की राशि की पुष्टि बाकी है और वे कुल में शामिल नहीं हैं।"
 
-msgid "Other commitment"
-msgstr "अन्य प्रतिबद्धता"
+msgid "%(n)s bill(s) in the next 30 days have an amount to be confirmed. They are not included above."
+msgstr "अगले 30 दिनों में %(n)s बिल की राशि की पुष्टि बाकी है। वे ऊपर शामिल नहीं हैं।"
 
-msgid "One-time"
-msgstr "एक बार"
+msgid "%(n)s earlier installments are not confirmed. If you already paid them on their due dates, you can mark them all as paid at once."
+msgstr "%(n)s पिछली किस्तों की पुष्टि नहीं हुई है। यदि आप उन्हें देय तिथियों पर पहले ही चुका चुके हैं, तो सभी को एक साथ चुकाई हुई चिह्नित कर सकते हैं।"
 
-msgid "Every month"
-msgstr "हर महीने"
+msgid "%(n)s earlier payment(s) are waiting for your confirmation (%(a)s)."
+msgstr "%(n)s पिछले भुगतान आपकी पुष्टि की प्रतीक्षा में हैं (%(a)s)।"
 
-msgid "Every 3 months"
-msgstr "हर 3 महीने"
-
-msgid "Every year"
-msgstr "हर साल"
-
-msgid "Fixed amount"
-msgstr "निश्चित राशि"
-
-msgid "Estimated amount"
-msgstr "अनुमानित राशि"
-
-msgid "Amount not known yet"
-msgstr "राशि अभी ज्ञात नहीं"
-
-msgid "Actual bill amount"
-msgstr "वास्तविक बिल राशि"
-
-msgid "Name"
-msgstr "नाम"
-
-msgid "Type"
-msgstr "प्रकार"
-
-msgid "How often"
-msgstr "कितनी बार"
-
-msgid "Amount type"
-msgstr "राशि का प्रकार"
-
-msgid "Amount (₹)"
-msgstr "राशि (₹)"
-
-msgid "Amount"
-msgstr "राशि"
-
-msgid "First payment date"
-msgstr "पहले भुगतान की तारीख"
-
-msgid "Due day of the month"
-msgstr "महीने का देय दिन"
-
-msgid "Number of payments"
-msgstr "भुगतानों की संख्या"
-
-msgid "Last payment date"
-msgstr "अंतिम भुगतान की तारीख"
-
-msgid "Payment method nickname"
-msgstr "भुगतान माध्यम का उपनाम"
-
-msgid "Debit time"
-msgstr "डेबिट का समय"
-
-msgid "Notes"
-msgstr "टिप्पणियाँ"
-
-msgid "Date paid"
-msgstr "भुगतान की तारीख"
-
-msgid "Amount you paid (₹)"
-msgstr "आपने चुकाई राशि (₹)"
-
-msgid "Good morning"
-msgstr "सुप्रभात"
-
-msgid "Good afternoon"
-msgstr "शुभ दोपहर"
-
-msgid "Good evening"
-msgstr "शुभ संध्या"
-
-msgid "Here is your payment plan for the month."
-msgstr "यह इस महीने की आपकी भुगतान योजना है।"
-
-msgid "Total scheduled"
-msgstr "कुल निर्धारित"
-
-msgid "Next payment"
-msgstr "अगला भुगतान"
-
-msgid "Payments needing attention"
-msgstr "ध्यान देने योग्य भुगतान"
-
-msgid "Nothing needs your attention right now."
-msgstr "अभी किसी चीज़ पर ध्यान देने की आवश्यकता नहीं है।"
-
-msgid "Payment timeline"
-msgstr "भुगतान समयरेखा"
-
-msgid "Payment breakdown"
-msgstr "भुगतान का विवरण"
-
-msgid "Show"
-msgstr "दिखाएँ"
-
-msgid "Choose a date"
-msgstr "तारीख चुनें"
-
-msgid "All dates"
-msgstr "सभी तारीखें"
-
-msgid "Monthly total"
-msgstr "मासिक कुल"
-
-msgid "Total payments"
-msgstr "कुल भुगतान"
-
-msgid "Exact amounts and details"
-msgstr "सटीक राशि और विवरण"
-
-msgid "Did you make these payments?"
-msgstr "क्या आपने ये भुगतान किए?"
-
-msgid "Confirm now"
-msgstr "अभी पुष्टि करें"
-
-msgid "Remind me in 1 hour"
-msgstr "1 घंटे में याद दिलाएँ"
-
-msgid "Remind me tomorrow"
-msgstr "कल याद दिलाएँ"
-
-msgid "No payments are scheduled for this month."
-msgstr "इस महीने कोई भुगतान निर्धारित नहीं है।"
-
-msgid "Chart could not be loaded. The details below show the same information."
-msgstr "चार्ट लोड नहीं हो सका। नीचे दिया विवरण वही जानकारी दिखाता है।"
-
-msgid "Earlier payments not yet confirmed"
-msgstr "अभी तक पुष्टि न किए गए पुराने भुगतान"
-
-msgid "Summary"
-msgstr "सारांश"
-
-msgid "Confirmed payments"
-msgstr "पुष्टि किए गए भुगतान"
-
-msgid "Forecast"
-msgstr "पूर्वानुमान"
-
-msgid "Loan progress"
-msgstr "ऋण की प्रगति"
-
-msgid "Date-wise payments"
-msgstr "तारीख के अनुसार भुगतान"
-
-msgid "Category breakdown"
-msgstr "श्रेणी के अनुसार विवरण"
-
-msgid "Date"
-msgstr "तारीख"
-
-msgid "Scheduled"
-msgstr "निर्धारित"
-
-msgid "Needed by date"
-msgstr "इस तारीख तक आवश्यक"
-
-msgid "Payment"
-msgstr "भुगतान"
-
-msgid "Note"
-msgstr "टिप्पणी"
-
-msgid "Month"
-msgstr "महीना"
-
-msgid "Fixed or actual amount"
-msgstr "निश्चित या वास्तविक राशि"
-
-msgid "Total expected"
-msgstr "कुल अपेक्षित"
-
-msgid "Bills with amount to be confirmed"
-msgstr "राशि की पुष्टि बाकी बिल"
-
-msgid "Next 3 months"
-msgstr "अगले 3 महीने"
-
-msgid "Next 6 months"
-msgstr "अगले 6 महीने"
-
-msgid "Next 12 months"
-msgstr "अगले 12 महीने"
-
-msgid "Forecasts include only amounts you have entered. Bills with unknown amounts are counted but never added to totals."
-msgstr "पूर्वानुमान में केवल आपके दर्ज किए गए आंकड़े शामिल हैं। अज्ञात राशि वाले बिल गिने जाते हैं, लेकिन कुल में नहीं जोड़े जाते।"
-
-msgid "No confirmed payments in this month."
-msgstr "इस महीने कोई पुष्टि किया गया भुगतान नहीं है।"
-
-msgid "Total confirmed this month"
-msgstr "इस महीने कुल पुष्टि किया गया"
-
-msgid "Your profile"
-msgstr "आपकी प्रोफ़ाइल"
-
-msgid "Full name"
-msgstr "पूरा नाम"
-
-msgid "Reminder rules"
-msgstr "रिमाइंडर नियम"
-
-msgid "Remind me this many days before"
-msgstr "इतने दिन पहले याद दिलाएँ"
-
-msgid "Numbers separated by commas, for example 7, 3, 1. Leave blank for none."
-msgstr "अल्पविराम से अलग संख्याएँ, जैसे 7, 3, 1। कुछ नहीं चाहिए तो खाली छोड़ें।"
-
-msgid "Remind me on the due date"
-msgstr "देय तिथि पर याद दिलाएँ"
-
-msgid "First reminder after the due date (days)"
-msgstr "देय तिथि के बाद पहला रिमाइंडर (दिन)"
-
-msgid "Then repeat every (days)"
-msgstr "फिर हर (दिन) दोहराएँ"
-
-msgid "Where to send reminders"
-msgstr "रिमाइंडर कहाँ भेजें"
-
-msgid "In the app"
-msgstr "ऐप में"
-
-msgid "Email (saved as a file in demo mode)"
-msgstr "ईमेल (डेमो मोड में फ़ाइल के रूप में सहेजा जाता है)"
-
-msgid "SMS (simulated in demo mode)"
-msgstr "SMS (डेमो मोड में नकली)"
-
-msgid "Add an email address to your account first."
-msgstr "पहले अपने खाते में ईमेल पता जोड़ें।"
-
-msgid "Add a mobile number to your account first."
-msgstr "पहले अपने खाते में मोबाइल नंबर जोड़ें।"
-
-msgid "Enter whole numbers separated by commas."
-msgstr "अल्पविराम से अलग पूर्ण संख्याएँ दर्ज करें।"
-
-msgid "Each number must be between 1 and 30."
-msgstr "हर संख्या 1 से 30 के बीच होनी चाहिए।"
-
-msgid "Use at most 6 reminder days."
-msgstr "अधिकतम 6 रिमाइंडर दिन ही उपयोग करें।"
-
-msgid "Run reminders now"
-msgstr "अभी रिमाइंडर चलाएँ"
-
-msgid "No reminder run recorded yet."
-msgstr "अभी तक कोई रिमाइंडर रन दर्ज नहीं हुआ।"
-
-msgid "Last reminder run: %(t)s"
-msgstr "अंतिम रिमाइंडर रन: %(t)s"
-
-msgid "Reminders for each payment"
-msgstr "हर भुगतान के लिए रिमाइंडर"
-
-msgid "Custom rules"
-msgstr "कस्टम नियम"
-
-msgid "Using default rules"
-msgstr "डिफ़ॉल्ट नियम उपयोग में हैं"
-
-msgid "Customize"
-msgstr "अनुकूलित करें"
-
-msgid "Use default rules"
-msgstr "डिफ़ॉल्ट नियम उपयोग करें"
-
-msgid "Settings saved."
-msgstr "सेटिंग्स सहेजी गईं।"
-
-msgid "Reminder rules saved."
-msgstr "रिमाइंडर नियम सहेजे गए।"
-
-msgid "Created %(n)s new reminders."
-msgstr "%(n)s नए रिमाइंडर बनाए गए।"
-
-msgid "Reminders paused. The due date has not changed."
-msgstr "रिमाइंडर रोके गए। देय तिथि नहीं बदली है।"
-
-msgid "This payment now uses your default reminder rules."
-msgstr "यह भुगतान अब आपके डिफ़ॉल्ट रिमाइंडर नियम उपयोग करता है।"
-
-msgid "%(title)s is due in %(days)s days"
-msgstr "%(title)s %(days)s दिनों में देय है"
-
-msgid "%(title)s is due tomorrow"
-msgstr "%(title)s कल देय है"
-
-msgid "%(title)s is due today"
-msgstr "%(title)s आज देय है"
-
-msgid "%(title)s was due yesterday"
-msgstr "%(title)s कल देय था"
-
-msgid "%(title)s was due %(days)s days ago"
-msgstr "%(title)s %(days)s दिन पहले देय था"
-
-msgid "Due on %(date)s. Amount: %(amount)s. Please confirm in PFMS after you pay."
-msgstr "देय तिथि %(date)s। राशि: %(amount)s। भुगतान के बाद PFMS में पुष्टि करें।"
-
-msgid "to be confirmed"
-msgstr "पुष्टि बाकी"
-
-msgid "Due %(d)s"
-msgstr "देय तिथि %(d)s"
-
-msgid "Paid on %(d)s"
-msgstr "%(d)s को भुगतान किया"
+msgid "%(n)s payment(s) from earlier months"
+msgstr "पिछले महीनों के %(n)s भुगतान"
 
 msgid "%(p)s paid"
 msgstr "%(p)s चुकाए गए"
 
-msgid "includes %(e)s estimated"
-msgstr "%(e)s अनुमानित सहित"
+msgid "%(r)s from earlier months. Kept separate from this month's totals."
+msgstr "पिछले महीनों के %(r)s। इस महीने के कुल से अलग रखा गया है।"
+
+msgid "%(r)s from earlier months. This is kept separate from this month's totals."
+msgstr "पिछले महीनों के %(r)s। इसे इस महीने के कुल से अलग रखा गया है।"
+
+msgid "%(title)s is due in %(days)s days"
+msgstr "%(title)s %(days)s दिनों में देय है"
+
+msgid "%(title)s is due today"
+msgstr "%(title)s आज देय है"
+
+msgid "%(title)s is due tomorrow"
+msgstr "%(title)s कल देय है"
+
+msgid "%(title)s was due %(days)s days ago"
+msgstr "%(title)s %(days)s दिन पहले देय था"
+
+msgid "%(title)s was due yesterday"
+msgstr "%(title)s कल देय था"
 
 msgid "+ %(n)s bill(s) with amount to be confirmed"
 msgstr "+ राशि की पुष्टि बाकी %(n)s बिल"
 
-msgid "Needed by this date: %(c)s"
-msgstr "इस तारीख तक आवश्यक: %(c)s"
+msgid "? means an amount is pending. It is excluded from chart totals."
+msgstr "? का मतलब है कि राशि अभी ज्ञात नहीं है। यह चार्ट के कुल में शामिल नहीं है।"
 
-msgid "Welcome back"
-msgstr "वापसी पर स्वागत है"
+msgid "A confirmation must belong to the same user as its payment."
+msgstr "पुष्टि उसी उपयोगकर्ता की होनी चाहिए जिसका भुगतान है।"
 
-msgid "Sign in to see your payment plan."
-msgstr "अपनी भुगतान योजना देखने के लिए साइन इन करें।"
+msgid "A loan installment needs a fixed or estimated amount."
+msgstr "ऋण की किस्त के लिए निश्चित या अनुमानित राशि आवश्यक है।"
 
-msgid "Email or mobile number"
-msgstr "ईमेल या मोबाइल नंबर"
+msgid "A nickname only, like “Salary account”. Never type card numbers, PINs or OTPs."
+msgstr "केवल एक उपनाम, जैसे “वेतन खाता”। कार्ड नंबर, PIN या OTP कभी न लिखें।"
 
-msgid "Password"
-msgstr "पासवर्ड"
+msgid "A notification must belong to the same user as its payment."
+msgstr "सूचना उसी उपयोगकर्ता की होनी चाहिए जिसका भुगतान है।"
 
-msgid "Forgot password?"
-msgstr "पासवर्ड भूल गए?"
+msgid "A payment must belong to the same user as its commitment."
+msgstr "भुगतान उसी उपयोगकर्ता का होना चाहिए जिसकी वह प्रतिबद्धता है।"
 
-msgid "Sign in"
-msgstr "साइन इन"
+msgid "A reminder rule must belong to the same user as its payment."
+msgstr "रिमाइंडर नियम उसी उपयोगकर्ता का होना चाहिए जिसका भुगतान है।"
 
-msgid "New to PFMS?"
-msgstr "PFMS में नए हैं?"
+msgid "Account and data"
+msgstr "खाता और डेटा"
 
-msgid "Create an account"
-msgstr "खाता बनाएँ"
+msgid "Account menu"
+msgstr "खाता मेनू"
 
-msgid "Create your account"
-msgstr "अपना खाता बनाएँ"
+msgid "Active"
+msgstr "सक्रिय"
+
+msgid "Actual bill"
+msgstr "वास्तविक बिल"
+
+msgid "Actual bill amount"
+msgstr "वास्तविक बिल राशि"
+
+msgid "Actual bill amount (₹)"
+msgstr "वास्तविक बिल राशि (₹)"
+
+msgid "Add a loan"
+msgstr "ऋण जोड़ें"
+
+msgid "Add a loan or EMI to see its installment schedule and progress."
+msgstr "किस्तों की अनुसूची और प्रगति देखने के लिए ऋण या EMI जोड़ें।"
+
+msgid "Add a loan, a credit card bill, rent or any other payment, and PFMS will build your schedule."
+msgstr "ऋण, क्रेडिट कार्ड बिल, किराया या कोई अन्य भुगतान जोड़ें, PFMS आपकी अनुसूची बना देगा।"
+
+msgid "Add a mobile number to your account first."
+msgstr "पहले अपने खाते में मोबाइल नंबर जोड़ें।"
+
+msgid "Add an email address to your account first."
+msgstr "पहले अपने खाते में ईमेल पता जोड़ें।"
 
 msgid "Add an email, a mobile number, or both. You can use either one to sign in."
 msgstr "ईमेल, मोबाइल नंबर या दोनों जोड़ें। साइन इन के लिए कोई भी एक उपयोग कर सकते हैं।"
 
-msgid "Email address"
-msgstr "ईमेल पता"
+msgid "Add example payments to try PFMS. They are marked as samples and can be removed at any time."
+msgstr "PFMS आज़माने के लिए उदाहरण भुगतान जोड़ें। इन्हें नमूना के रूप में चिह्नित किया जाता है और कभी भी हटाया जा सकता है।"
 
-msgid "Mobile number"
-msgstr "मोबाइल नंबर"
+msgid "Add loan"
+msgstr "ऋण जोड़ें"
 
-msgid "Confirm password"
-msgstr "पासवर्ड की पुष्टि करें"
+msgid "Add payment"
+msgstr "भुगतान जोड़ें"
 
-msgid "Create account"
-msgstr "खाता बनाएँ"
+msgid "Add sample data"
+msgstr "नमूना डेटा जोड़ें"
+
+msgid "Add your first payment"
+msgstr "अपना पहला भुगतान जोड़ें"
+
+msgid "All"
+msgstr "सभी"
+
+msgid "All dates"
+msgstr "सभी तारीखें"
+
+msgid "All installments paid"
+msgstr "सभी किस्तें चुकाई गईं"
+
+msgid "All your payments and history were deleted. Your account is unchanged."
+msgstr "आपके सभी भुगतान और इतिहास हटा दिए गए। आपका खाता अपरिवर्तित है।"
 
 msgid "Already have an account?"
 msgstr "पहले से खाता है?"
 
-msgid "Show password"
-msgstr "पासवर्ड दिखाएँ"
+msgid "Amount"
+msgstr "राशि"
 
-msgid "Hide password"
-msgstr "पासवर्ड छिपाएँ"
+msgid "Amount (₹)"
+msgstr "राशि (₹)"
 
-msgid "optional"
-msgstr "वैकल्पिक"
+msgid "Amount due"
+msgstr "देय राशि"
 
-msgid "Forgot your password?"
-msgstr "क्या आप पासवर्ड भूल गए?"
+msgid "Amount not known yet"
+msgstr "राशि अभी ज्ञात नहीं"
 
-msgid "Send reset link"
-msgstr "रीसेट लिंक भेजें"
+msgid "Amount pending"
+msgstr "राशि अभी ज्ञात नहीं"
 
-msgid "Back to sign in"
-msgstr "साइन इन पर वापस जाएँ"
+msgid "Amount to be confirmed"
+msgstr "राशि की पुष्टि बाकी"
 
-msgid "The email, mobile number or password is incorrect."
-msgstr "ईमेल, मोबाइल नंबर या पासवर्ड गलत है।"
+msgid "Amount type"
+msgstr "राशि का प्रकार"
 
-msgid "Too many failed attempts. Please wait 15 minutes and try again."
-msgstr "बहुत अधिक असफल प्रयास। कृपया 15 मिनट प्रतीक्षा करें और फिर प्रयास करें।"
+msgid "Amount you paid (₹)"
+msgstr "आपने चुकाई राशि (₹)"
+
+msgid "Amounts can have at most 2 decimal places."
+msgstr "राशि में अधिकतम 2 दशमलव स्थान हो सकते हैं।"
+
+msgid "An account with these details already exists."
+msgstr "इन विवरणों से खाता पहले से मौजूद है।"
 
 msgid "An account with this email already exists."
 msgstr "इस ईमेल से खाता पहले से मौजूद है।"
@@ -647,5 +182,1145 @@ msgstr "इस ईमेल से खाता पहले से मौजू
 msgid "An account with this mobile number already exists."
 msgstr "इस मोबाइल नंबर से खाता पहले से मौजूद है।"
 
+msgid "Awaiting confirmation"
+msgstr "पुष्टि की प्रतीक्षा में"
+
+msgid "Back"
+msgstr "वापस"
+
+msgid "Back to sign in"
+msgstr "साइन इन पर वापस जाएँ"
+
+msgid "Bill amount (₹)"
+msgstr "बिल राशि (₹)"
+
+msgid "Bill amount updated."
+msgstr "बिल राशि अपडेट हो गई।"
+
+msgid "Bills with amount to be confirmed"
+msgstr "राशि की पुष्टि बाकी बिल"
+
+msgid "Calendar"
+msgstr "कैलेंडर"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Cancelled"
+msgstr "रद्द"
+
+msgid "Car insurance"
+msgstr "कार बीमा"
+
+msgid "Category breakdown"
+msgstr "श्रेणी के अनुसार विवरण"
+
+msgid "Change password"
+msgstr "पासवर्ड बदलें"
+
+msgid "Changes apply to future, unconfirmed payments only. Past and confirmed payments keep their original details."
+msgstr "बदलाव केवल आगे के अपुष्ट भुगतानों पर लागू होते हैं। पिछले और पुष्ट भुगतान अपने मूल विवरण बनाए रखते हैं।"
+
+msgid "Changes saved for future payments."
+msgstr "आगे के भुगतानों के लिए बदलाव सहेजे गए।"
+
+msgid "Chart could not be loaded. The details below show the same information."
+msgstr "चार्ट लोड नहीं हो सका। नीचे दिया विवरण वही जानकारी दिखाता है।"
+
+msgid "Check your messages"
+msgstr "अपने संदेश देखें"
+
+msgid "Choose a date"
+msgstr "तारीख चुनें"
+
+msgid "Choose a new password"
+msgstr "नया पासवर्ड चुनें"
+
+msgid "Choose a time in the future."
+msgstr "भविष्य का कोई समय चुनें।"
+
+msgid "Choose month and year"
+msgstr "महीना और साल चुनें"
+
+msgid "Choose when to be reminded."
+msgstr "चुनें कि कब याद दिलाना है।"
+
+msgid "Choose “Amount not known yet” for bills like credit cards. PFMS will never guess it."
+msgstr "क्रेडिट कार्ड जैसे बिलों के लिए “राशि अभी ज्ञात नहीं” चुनें। PFMS इसका कभी अनुमान नहीं लगाता।"
+
+msgid "Clear"
+msgstr "साफ़ करें"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Confirm a payment"
+msgstr "भुगतान की पुष्टि करें"
+
+msgid "Confirm now"
+msgstr "अभी पुष्टि करें"
+
+msgid "Confirm password"
+msgstr "पासवर्ड की पुष्टि करें"
+
+msgid "Confirm payment"
+msgstr "भुगतान की पुष्टि करें"
+
+msgid "Confirmation history"
+msgstr "पुष्टि इतिहास"
+
+msgid "Confirmed paid"
+msgstr "पुष्टि किया गया भुगतान"
+
+msgid "Confirmed paid so far"
+msgstr "अब तक पुष्टि किया गया भुगतान"
+
+msgid "Confirmed payments"
+msgstr "पुष्टि किए गए भुगतान"
+
+msgid "Contact details"
+msgstr "संपर्क विवरण"
+
+msgid "Contact details updated."
+msgstr "संपर्क विवरण अपडेट हो गए।"
+
+msgid "Contact details, password, data download, sample data and deletion."
+msgstr "संपर्क विवरण, पासवर्ड, डेटा डाउनलोड, नमूना डेटा और हटाना।"
+
+msgid "Create account"
+msgstr "खाता बनाएँ"
+
+msgid "Create an account"
+msgstr "खाता बनाएँ"
+
+msgid "Create your account"
+msgstr "अपना खाता बनाएँ"
+
+msgid "Created %(n)s new reminders."
+msgstr "%(n)s नए रिमाइंडर बनाए गए।"
+
+msgid "Credit card bill"
+msgstr "क्रेडिट कार्ड बिल"
+
+msgid "Custom rules"
+msgstr "कस्टम नियम"
+
+msgid "Customize"
+msgstr "अनुकूलित करें"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Date paid"
+msgstr "भुगतान की तारीख"
+
+msgid "Date-wise payments"
+msgstr "तारीख के अनुसार भुगतान"
+
+msgid "Days before payment"
+msgstr "भुगतान से कितने दिन पहले"
+
+msgid "Deactivate"
+msgstr "निष्क्रिय करें"
+
+msgid "Deactivate this loan? Future unconfirmed installments will be cancelled. Your history is kept."
+msgstr "इस ऋण को निष्क्रिय करें? आगे की अपुष्ट किस्तें रद्द हो जाएँगी। आपका इतिहास बना रहेगा।"
+
+msgid "Deactivate this payment? Future unconfirmed payments will be cancelled. Your history is kept."
+msgstr "इस भुगतान को निष्क्रिय करें? आगे के अपुष्ट भुगतान रद्द हो जाएँगे। आपका इतिहास बना रहेगा।"
+
+msgid "Deactivated"
+msgstr "निष्क्रिय"
+
+msgid "Deactivated loans"
+msgstr "निष्क्रिय ऋण"
+
+msgid "Deactivated payments"
+msgstr "निष्क्रिय भुगतान"
+
+msgid "Deactivated. Future unconfirmed payments were cancelled; your history is kept."
+msgstr "निष्क्रिय किया गया। आगे के अपुष्ट भुगतान रद्द किए गए; आपका इतिहास सुरक्षित है।"
+
+msgid "Debit time"
+msgstr "डेबिट का समय"
+
+msgid "Delete all my payments"
+msgstr "मेरे सभी भुगतान हटाएँ"
+
+msgid "Delete my account"
+msgstr "मेरा खाता हटाएँ"
+
+msgid "Demo mode: email and SMS reminders are saved on this computer. No real messages are sent."
+msgstr "डेमो मोड में ईमेल और SMS रिमाइंडर इस कंप्यूटर पर सहेजे जाते हैं। कोई असली संदेश नहीं भेजा जाता।"
+
+msgid "Did you make these payments?"
+msgstr "क्या आपने ये भुगतान किए?"
+
+msgid "Download CSV"
+msgstr "CSV डाउनलोड करें"
+
+msgid "Download everything PFMS stores about you as a file. Your password is never included."
+msgstr "PFMS आपके बारे में जो कुछ भी सहेजता है, उसे फ़ाइल के रूप में डाउनलोड करें। आपका पासवर्ड कभी शामिल नहीं होता।"
+
+msgid "Download my data"
+msgstr "मेरा डेटा डाउनलोड करें"
+
+msgid "Due %(d)s"
+msgstr "देय तिथि %(d)s"
+
+msgid "Due date"
+msgstr "देय तिथि"
+
+msgid "Due day"
+msgstr "देय दिन"
+
+msgid "Due day of the month"
+msgstr "महीने का देय दिन"
+
+msgid "Due on %(date)s. Amount: %(amount)s. Please confirm in PFMS after you pay."
+msgstr "देय तिथि %(date)s। राशि: %(amount)s। भुगतान के बाद PFMS में पुष्टि करें।"
+
+msgid "Due today"
+msgstr "आज देय"
+
+msgid "Each number must be between 1 and 30."
+msgstr "हर संख्या 1 से 30 के बीच होनी चाहिए।"
+
+msgid "Earlier payments not yet confirmed"
+msgstr "अभी तक पुष्टि न किए गए पुराने भुगतान"
+
+msgid "Earlier unconfirmed"
+msgstr "पहले की अपुष्ट"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Edit payment"
+msgstr "भुगतान संपादित करें"
+
+msgid "Electricity bill"
+msgstr "बिजली का बिल"
+
+msgid "Email"
+msgstr "ईमेल"
+
+msgid "Email (demo)"
+msgstr "ईमेल (डेमो)"
+
+msgid "Email (saved as a file in demo mode)"
+msgstr "ईमेल (डेमो मोड में फ़ाइल के रूप में सहेजा जाता है)"
+
+msgid "Email address"
+msgstr "ईमेल पता"
+
+msgid "Email or mobile number"
+msgstr "ईमेल या मोबाइल नंबर"
+
+msgid "Enter 0 only if nothing is due."
+msgstr "केवल तभी 0 दर्ज करें जब कुछ भी देय न हो।"
+
+msgid "Enter a date from the year 2000 onward."
+msgstr "वर्ष 2000 या उसके बाद की तारीख दर्ज करें।"
+
+msgid "Enter a valid 10-digit Indian mobile number."
+msgstr "मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।"
+
+msgid "Enter a valid amount."
+msgstr "मान्य राशि दर्ज करें।"
+
+msgid "Enter a valid email address."
+msgstr "मान्य ईमेल पता दर्ज करें।"
+
+msgid "Enter an email address or a mobile number."
+msgstr "ईमेल पता या मोबाइल नंबर दर्ज करें।"
+
+msgid "Enter the amount. Use 0 only if nothing is due."
+msgstr "राशि दर्ज करें। केवल तभी 0 उपयोग करें जब कुछ भी देय न हो।"
+
+msgid "Enter the bill amount before confirming this payment."
+msgstr "इस भुगतान की पुष्टि करने से पहले बिल राशि दर्ज करें।"
+
+msgid "Enter the real amount on your bill."
+msgstr "अपने बिल पर लिखी वास्तविक राशि दर्ज करें।"
+
+msgid "Enter the total number of installments."
+msgstr "किस्तों की कुल संख्या दर्ज करें।"
+
+msgid "Enter whole numbers separated by commas."
+msgstr "अल्पविराम से अलग पूर्ण संख्याएँ दर्ज करें।"
+
+msgid "Enter your email or mobile number and we will send you a reset link."
+msgstr "अपना ईमेल या मोबाइल नंबर दर्ज करें, हम आपको रीसेट लिंक भेजेंगे।"
+
+msgid "Enter your new password twice."
+msgstr "अपना नया पासवर्ड दो बार दर्ज करें।"
+
+msgid "Estimated"
+msgstr "अनुमानित"
+
+msgid "Estimated amount"
+msgstr "अनुमानित राशि"
+
+msgid "Every 3 months"
+msgstr "हर 3 महीने"
+
+msgid "Every month"
+msgstr "हर महीने"
+
+msgid "Every year"
+msgstr "हर साल"
+
+msgid "Exact amounts and details"
+msgstr "सटीक राशि और विवरण"
+
+msgid "Example: 7, 3, 1 sends reminders seven, three and one day before payment. Leave blank for none."
+msgstr "उदाहरण: 7, 3, 1 से भुगतान के सात, तीन और एक दिन पहले रिमाइंडर मिलता है। कोई रिमाइंडर नहीं चाहिए तो खाली छोड़ें।"
+
+msgid "Failed"
+msgstr "विफल"
+
+msgid "Figures count scheduled installments only. They are not your outstanding loan balance."
+msgstr "आंकड़े केवल निर्धारित किस्तों को गिनते हैं। ये आपकी बकाया ऋण राशि नहीं हैं।"
+
+msgid "Filter by type"
+msgstr "प्रकार के अनुसार फ़िल्टर करें"
+
+msgid "First installment"
+msgstr "पहली किस्त"
+
+msgid "First payment"
+msgstr "पहला भुगतान"
+
+msgid "First payment date"
+msgstr "पहले भुगतान की तारीख"
+
+msgid "First reminder after the due date (days)"
+msgstr "देय तिथि के बाद पहला रिमाइंडर (दिन)"
+
+msgid "Fixed amount"
+msgstr "निश्चित राशि"
+
+msgid "Fixed or actual amount"
+msgstr "निश्चित या वास्तविक राशि"
+
+msgid "For example: Home loan EMI, HDFC card bill, House rent."
+msgstr "उदाहरण: होम लोन EMI, HDFC कार्ड बिल, मकान का किराया।"
+
+msgid "Forecast"
+msgstr "पूर्वानुमान"
+
+msgid "Forecasts include only amounts you have entered. Bills with unknown amounts are counted but never added to totals."
+msgstr "पूर्वानुमान में केवल आपके दर्ज किए गए आंकड़े शामिल हैं। अज्ञात राशि वाले बिल गिने जाते हैं, लेकिन कुल में नहीं जोड़े जाते।"
+
+msgid "Forgot password"
+msgstr "पासवर्ड भूल गए"
+
+msgid "Forgot password?"
+msgstr "पासवर्ड भूल गए?"
+
+msgid "Forgot your password?"
+msgstr "क्या आप पासवर्ड भूल गए?"
+
+msgid "Fri"
+msgstr "शुक्र"
+
+msgid "Full name"
+msgstr "पूरा नाम"
+
+msgid "Go"
+msgstr "जाएँ"
+
+msgid "Go to PFMS"
+msgstr "PFMS पर जाएँ"
+
+msgid "Good afternoon"
+msgstr "शुभ दोपहर"
+
+msgid "Good evening"
+msgstr "शुभ संध्या"
+
+msgid "Good morning"
+msgstr "सुप्रभात"
+
+msgid "Good night"
+msgstr "शुभ रात्रि"
+
+msgid "Hello %(name)s,\n\nUse this link to choose a new password for your PFMS account:\n%(link)s\n\nThis link works for 24 hours. If you did not ask for it, you can ignore this message."
+msgstr "नमस्ते %(name)s,\n\nअपने PFMS खाते के लिए नया पासवर्ड चुनने हेतु इस लिंक का उपयोग करें:\n%(link)s\n\nयह लिंक 24 घंटे तक काम करता है। यदि आपने इसे नहीं माँगा था, तो इस संदेश को अनदेखा करें।"
+
+msgid "Here is your payment plan for the month."
+msgstr "यह इस महीने की आपकी भुगतान योजना है।"
+
+msgid "Hide password"
+msgstr "पासवर्ड छिपाएँ"
+
+msgid "Home"
+msgstr "होम"
+
+msgid "Home loan EMI"
+msgstr "होम लोन EMI"
+
+msgid "House rent"
+msgstr "मकान का किराया"
+
+msgid "How often"
+msgstr "कितनी बार"
+
+msgid "I confirm that I paid these installments on their due dates."
+msgstr "मैं पुष्टि करता/करती हूँ कि मैंने ये किस्तें उनकी देय तिथियों पर चुकाई थीं।"
+
+msgid "If an account matches what you entered, a reset link has been sent. The link works for 24 hours."
+msgstr "यदि आपके दर्ज किए विवरण से कोई खाता मेल खाता है, तो रीसेट लिंक भेज दिया गया है। यह लिंक 24 घंटे तक काम करता है।"
+
+msgid "In 1 hour"
+msgstr "1 घंटे में"
+
+msgid "In 3 days"
+msgstr "3 दिन में"
+
+msgid "In 3 hours"
+msgstr "3 घंटे में"
+
+msgid "In the app"
+msgstr "ऐप में"
+
+msgid "Includes %(e)s of estimated amounts."
+msgstr "इसमें %(e)s अनुमानित राशि शामिल है।"
+
+msgid "Insights"
+msgstr "मुख्य बातें"
+
+msgid "Insights will appear when you have scheduled payments."
+msgstr "निर्धारित भुगतान होने पर मुख्य बातें दिखाई देंगी।"
+
+msgid "Installment amount"
+msgstr "किस्त राशि"
+
+msgid "Installment no."
+msgstr "किस्त संख्या"
+
+msgid "Installments"
+msgstr "किस्तें"
+
+msgid "Installments remaining"
+msgstr "शेष किस्तें"
+
+msgid "Invalid time."
+msgstr "अमान्य समय।"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Last installment"
+msgstr "आखिरी किस्त"
+
+msgid "Last payment date"
+msgstr "अंतिम भुगतान की तारीख"
+
+msgid "Last reminder run: %(t)s"
+msgstr "अंतिम रिमाइंडर रन: %(t)s"
+
+msgid "Leave blank to use the day of the first payment date."
+msgstr "पहले भुगतान की तारीख का दिन उपयोग करने के लिए खाली छोड़ें।"
+
+msgid "Link not valid"
+msgstr "लिंक मान्य नहीं है"
+
+msgid "List"
+msgstr "सूची"
+
+msgid "Loan / EMI"
+msgstr "ऋण / EMI"
+
+msgid "Loan installments are monthly."
+msgstr "ऋण की किस्तें मासिक होती हैं।"
+
+msgid "Loan progress"
+msgstr "ऋण की प्रगति"
+
+msgid "Loans"
+msgstr "ऋण"
+
+msgid "Local demo mode: emails are saved in the sent_emails folder, and SMS messages are written to sent_sms/sms_log.txt and printed in the server terminal."
+msgstr "लोकल डेमो मोड: ईमेल sent_emails फ़ोल्डर में सहेजे जाते हैं, और SMS संदेश sent_sms/sms_log.txt में लिखे जाते हैं और सर्वर टर्मिनल में प्रिंट होते हैं।"
+
+msgid "Local demo mode: reset emails are saved as files in the sent_emails folder, and reset SMS messages are printed in the terminal running the server."
+msgstr "लोकल डेमो मोड: रीसेट ईमेल sent_emails फ़ोल्डर में फ़ाइल के रूप में सहेजे जाते हैं, और रीसेट SMS संदेश सर्वर चलाने वाले टर्मिनल में प्रिंट होते हैं।"
+
+msgid "Main navigation"
+msgstr "मुख्य नेविगेशन"
+
+msgid "Mark all as read"
+msgstr "सभी को पढ़ा हुआ चिह्नित करें"
+
+msgid "Mark all earlier installments as paid on their due dates?"
+msgstr "पिछली सभी किस्तों को उनकी देय तिथियों पर चुकाई हुई चिह्नित करें?"
+
+msgid "Mark earlier installments as paid"
+msgstr "पिछली किस्तों को चुकाई हुई चिह्नित करें"
+
+msgid "Marked as paid together with earlier installments"
+msgstr "पिछली किस्तों के साथ चुकाई हुई चिह्नित"
+
+msgid "Matching payment dates"
+msgstr "मेल खाती भुगतान तिथियाँ"
+
+msgid "Message type"
+msgstr "संदेश का प्रकार"
+
+msgid "Mobile number"
+msgstr "मोबाइल नंबर"
+
+msgid "Mon"
+msgstr "सोम"
+
+msgid "Month"
+msgstr "महीना"
+
+msgid "Monthly EMI amount (₹)"
+msgstr "मासिक EMI राशि (₹)"
+
+msgid "Monthly schedule"
+msgstr "मासिक अनुसूची"
+
+msgid "Monthly total"
+msgstr "मासिक कुल"
+
+msgid "More options"
+msgstr "और विकल्प"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Needed by date"
+msgstr "इस तारीख तक आवश्यक"
+
+msgid "Needed by this date: %(c)s"
+msgstr "इस तारीख तक आवश्यक: %(c)s"
+
+msgid "Needs confirmation"
+msgstr "पुष्टि आवश्यक"
+
+msgid "Needs your confirmation"
+msgstr "आपकी पुष्टि आवश्यक है"
+
+msgid "New to PFMS?"
+msgstr "PFMS में नए हैं?"
+
+msgid "Next 12 months"
+msgstr "अगले 12 महीने"
+
+msgid "Next 3 months"
+msgstr "अगले 3 महीने"
+
+msgid "Next 6 months"
+msgstr "अगले 6 महीने"
+
+msgid "Next month"
+msgstr "अगला महीना"
+
+msgid "Next payment"
+msgstr "अगला भुगतान"
+
+msgid "Next:"
+msgstr "अगला:"
+
+msgid "No active reminders."
+msgstr "कोई सक्रिय रिमाइंडर नहीं है।"
+
+msgid "No confirmed payments in this month."
+msgstr "इस महीने कोई पुष्टि किया गया भुगतान नहीं है।"
+
+msgid "No installments are scheduled."
+msgstr "कोई किस्त निर्धारित नहीं है।"
+
+msgid "No loans yet"
+msgstr "अभी कोई ऋण नहीं"
+
+msgid "No notifications yet."
+msgstr "अभी कोई सूचना नहीं।"
+
+msgid "No payment due"
+msgstr "कोई भुगतान देय नहीं"
+
+msgid "No payments are scheduled for this month."
+msgstr "इस महीने कोई भुगतान निर्धारित नहीं है।"
+
+msgid "No payments confirmed yet."
+msgstr "अभी तक किसी भुगतान की पुष्टि नहीं हुई।"
+
+msgid "No payments match your search"
+msgstr "आपकी खोज से कोई भुगतान मेल नहीं खाता"
+
+msgid "No payments yet"
+msgstr "अभी कोई भुगतान नहीं"
+
+msgid "No reminder run recorded yet."
+msgstr "अभी तक कोई रिमाइंडर रन दर्ज नहीं हुआ।"
+
+msgid "Note"
+msgstr "टिप्पणी"
+
+msgid "Notes"
+msgstr "टिप्पणियाँ"
+
+msgid "Notes can be at most 500 characters."
+msgstr "टिप्पणियाँ अधिकतम 500 अक्षरों की हो सकती हैं।"
+
+msgid "Nothing is due for this payment."
+msgstr "इस भुगतान के लिए कुछ भी देय नहीं है।"
+
+msgid "Nothing needs your attention right now."
+msgstr "अभी किसी चीज़ पर ध्यान देने की आवश्यकता नहीं है।"
+
+msgid "Notifications"
+msgstr "सूचनाएँ"
+
+msgid "Number of installments"
+msgstr "किस्तों की संख्या"
+
+msgid "Number of payments"
+msgstr "भुगतानों की संख्या"
+
+msgid "Numbers separated by commas, for example 7, 3, 1. Leave blank for none."
+msgstr "अल्पविराम से अलग संख्याएँ, जैसे 7, 3, 1। कुछ नहीं चाहिए तो खाली छोड़ें।"
+
+msgid "One-time"
+msgstr "एक बार"
+
+msgid "Only Indian mobile numbers (+91) are supported."
+msgstr "केवल भारतीय मोबाइल नंबर (+91) समर्थित हैं।"
+
+msgid "Only confirm money you have actually paid. PFMS never moves money for you."
+msgstr "केवल वही राशि सत्यापित करें जो आपने वास्तव में चुकाई है। PFMS आपके लिए पैसे नहीं भेजता।"
+
+msgid "Optional. The time you expect the money to leave."
+msgstr "वैकल्पिक। वह समय जब आपके पैसे कटने की उम्मीद है।"
+
+msgid "Other commitment"
+msgstr "अन्य प्रतिबद्धता"
+
+msgid "PFMS: reset your password using this link: %(link)s"
+msgstr "PFMS: इस लिंक से अपना पासवर्ड रीसेट करें: %(link)s"
+
+msgid "Paid"
+msgstr "भुगतान किया"
+
+msgid "Paid history"
+msgstr "भुगतान इतिहास"
+
+msgid "Paid on %(d)s"
+msgstr "%(d)s को भुगतान किया"
+
+msgid "Paid some installments earlier?"
+msgstr "कुछ किस्तें पहले ही चुका दी थीं?"
+
+msgid "Partially paid"
+msgstr "आंशिक भुगतान"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Password changed"
+msgstr "पासवर्ड बदल दिया गया"
+
+msgid "Pause reminders"
+msgstr "रिमाइंडर रोकें"
+
+msgid "Pay the full remaining %(r)s"
+msgstr "शेष पूरे %(r)s चुकाएँ"
+
+msgid "Payment"
+msgstr "भुगतान"
+
+msgid "Payment breakdown"
+msgstr "भुगतान का विवरण"
+
+msgid "Payment confirmed."
+msgstr "भुगतान की पुष्टि हो गई।"
+
+msgid "Payment method"
+msgstr "भुगतान माध्यम"
+
+msgid "Payment method nickname"
+msgstr "भुगतान माध्यम का उपनाम"
+
+msgid "Payment name"
+msgstr "भुगतान का नाम"
+
+msgid "Payment plan"
+msgstr "भुगतान योजना"
+
+msgid "Payment timeline"
+msgstr "भुगतान समयरेखा"
+
+msgid "Payments"
+msgstr "भुगतान"
+
+msgid "Payments needing attention"
+msgstr "ध्यान देने योग्य भुगतान"
+
+msgid "Payments: %(n)s"
+msgstr "भुगतान: %(n)s"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Plan. Remind. Confirm."
+msgstr "योजना बनाएँ। याद दिलाएँ। पुष्टि करें।"
+
+msgid "Please do not enter card, account or phone numbers. A nickname like “HDFC card” is enough."
+msgstr "कृपया कार्ड, खाता या फ़ोन नंबर दर्ज न करें। “HDFC कार्ड” जैसा उपनाम काफ़ी है।"
+
+msgid "Please enter your full name."
+msgstr "कृपया अपना पूरा नाम दर्ज करें।"
+
+msgid "Please reload the page and try again."
+msgstr "कृपया पेज को फिर से लोड करें और दोबारा प्रयास करें।"
+
+msgid "Please tick the box to confirm that you paid these installments."
+msgstr "कृपया पुष्टि के लिए बॉक्स पर निशान लगाएँ कि आपने ये किस्तें चुकाई हैं।"
+
+msgid "Please try again"
+msgstr "कृपया फिर से कोशिश करें"
+
+msgid "Previous month"
+msgstr "पिछला महीना"
+
+msgid "Print"
+msgstr "प्रिंट करें"
+
+msgid "Print plan"
+msgstr "योजना प्रिंट करें"
+
+msgid "Printed on %(t)s"
+msgstr "%(t)s को प्रिंट किया गया"
+
+msgid "Reactivate"
+msgstr "फिर से सक्रिय करें"
+
+msgid "Reactivated. Valid future payments are back on your schedule."
+msgstr "फिर से सक्रिय किया गया। मान्य आगे के भुगतान आपकी अनुसूची में वापस आ गए हैं।"
+
+msgid "Remaining"
+msgstr "शेष"
+
+msgid "Remaining scheduled installments"
+msgstr "शेष निर्धारित किस्तें"
+
+msgid "Remaining to confirm"
+msgstr "पुष्टि के लिए शेष"
+
+msgid "Remind me again"
+msgstr "मुझे फिर याद दिलाएँ"
+
+msgid "Remind me in 1 hour"
+msgstr "1 घंटे में याद दिलाएँ"
+
+msgid "Remind me later"
+msgstr "बाद में याद दिलाएँ"
+
+msgid "Remind me on the due date"
+msgstr "देय तिथि पर याद दिलाएँ"
+
+msgid "Remind me this many days before"
+msgstr "इतने दिन पहले याद दिलाएँ"
+
+msgid "Remind me tomorrow"
+msgstr "कल याद दिलाएँ"
+
+msgid "Reminder rules"
+msgstr "रिमाइंडर नियम"
+
+msgid "Reminder rules saved."
+msgstr "रिमाइंडर नियम सहेजे गए।"
+
+msgid "Reminders are checked when you open PFMS or click the button below. Background reminders require a running scheduler on this computer."
+msgstr "PFMS खोलने या नीचे का बटन दबाने पर रिमाइंडर जाँचे जाते हैं। बैकग्राउंड रिमाइंडर के लिए इस कंप्यूटर पर शेड्यूलर चलना चाहिए।"
+
+msgid "Reminders are created when you open PFMS and when you run python manage.py process_reminders. Background reminders work only while a scheduler or that command is running on this computer."
+msgstr "रिमाइंडर तब बनते हैं जब आप PFMS खोलते हैं और जब आप python manage.py process_reminders चलाते हैं। बैकग्राउंड रिमाइंडर तभी काम करते हैं जब इस कंप्यूटर पर शेड्यूलर या वह कमांड चल रहा हो।"
+
+msgid "Reminders are paused until %(t)s. The due date has not changed."
+msgstr "रिमाइंडर %(t)s तक रोके गए हैं। देय तिथि नहीं बदली है।"
+
+msgid "Reminders for each payment"
+msgstr "हर भुगतान के लिए रिमाइंडर"
+
+msgid "Reminders paused. The due date has not changed."
+msgstr "रिमाइंडर रोके गए। देय तिथि नहीं बदली है।"
+
+msgid "Remove sample data"
+msgstr "नमूना डेटा हटाएँ"
+
+msgid "Remove the sample payments and their history?"
+msgstr "नमूना भुगतान और उनका इतिहास हटाएँ?"
+
+msgid "Rent"
+msgstr "किराया"
+
+msgid "Report"
+msgstr "रिपोर्ट"
+
+msgid "Reports"
+msgstr "रिपोर्ट"
+
+msgid "Request a new link"
+msgstr "नया लिंक माँगें"
+
+msgid "Required for loans. For other payments, leave blank if it continues."
+msgstr "ऋण के लिए आवश्यक। अन्य भुगतान जारी रहते हों तो खाली छोड़ें।"
+
+msgid "Reset your PFMS password"
+msgstr "अपना PFMS पासवर्ड रीसेट करें"
+
+msgid "Resolved"
+msgstr "पूरा हुआ"
+
+msgid "Run reminders now"
+msgstr "अभी रिमाइंडर चलाएँ"
+
+msgid "Running total"
+msgstr "संचयी कुल"
+
+msgid "SMS (simulated in demo mode)"
+msgstr "SMS (डेमो मोड में नकली)"
+
+msgid "SMS (simulated)"
+msgstr "SMS (नकली)"
+
+msgid "Salary account"
+msgstr "वेतन खाता"
+
+msgid "Sample data"
+msgstr "नमूना डेटा"
+
+msgid "Sample data is already present."
+msgstr "नमूना डेटा पहले से मौजूद है।"
+
+msgid "Sample payments added."
+msgstr "नमूना भुगतान जोड़ दिए गए।"
+
+msgid "Sample payments removed."
+msgstr "नमूना भुगतान हटा दिए गए।"
+
+msgid "Sat"
+msgstr "शनि"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Save bill amount"
+msgstr "बिल राशि सहेजें"
+
+msgid "Save changes"
+msgstr "बदलाव सहेजें"
+
+msgid "Save new password"
+msgstr "नया पासवर्ड सहेजें"
+
+msgid "Saved. Your payment schedule has been created."
+msgstr "सहेजा गया। आपकी भुगतान अनुसूची बना दी गई है।"
+
+msgid "Scheduled"
+msgstr "निर्धारित"
+
+msgid "Scheduled %(a)s"
+msgstr "निर्धारित %(a)s"
+
+msgid "Scheduled this month"
+msgstr "इस महीने निर्धारित"
+
+msgid "School fees"
+msgstr "स्कूल की फीस"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Search by name, note or payment method"
+msgstr "नाम, टिप्पणी या भुगतान माध्यम से खोजें"
+
+msgid "Search payments"
+msgstr "भुगतान खोजें"
+
+msgid "See all"
+msgstr "सभी देखें"
+
+msgid "Send reset link"
+msgstr "रीसेट लिंक भेजें"
+
+msgid "Sent"
+msgstr "भेजा गया"
+
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+msgid "Settings saved."
+msgstr "सेटिंग्स सहेजी गईं।"
+
+msgid "Show"
+msgstr "दिखाएँ"
+
+msgid "Show password"
+msgstr "पासवर्ड दिखाएँ"
+
+msgid "Showing the oldest 15 of %(n)s. Open the monthly schedule to see the rest."
+msgstr "%(n)s में से सबसे पुराने 15 दिखाए जा रहे हैं। बाकी देखने के लिए मासिक अनुसूची खोलें।"
+
+msgid "Sign in"
+msgstr "साइन इन"
+
+msgid "Sign in to see your payment plan."
+msgstr "अपनी भुगतान योजना देखने के लिए साइन इन करें।"
+
+msgid "Sign out"
+msgstr "साइन आउट"
+
+msgid "Simulated SMS"
+msgstr "नकली SMS"
+
+msgid "Skip to main content"
+msgstr "मुख्य सामग्री पर जाएँ"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Still to arrange by this date"
+msgstr "इस तारीख तक अभी जुटाना है"
+
+msgid "Still to arrange by this date: %(c)s"
+msgstr "इस तारीख तक अभी जुटानी है: %(c)s"
+
+msgid "Summary"
+msgstr "सारांश"
+
+msgid "Sun"
+msgstr "रवि"
+
+msgid "That password is not correct."
+msgstr "वह पासवर्ड सही नहीं है।"
+
+msgid "The amount cannot be negative."
+msgstr "राशि ऋणात्मक नहीं हो सकती।"
+
+msgid "The amount for this bill is not known yet. Enter the bill amount below when you receive it."
+msgstr "इस बिल की राशि अभी ज्ञात नहीं है। बिल मिलने पर नीचे बिल राशि दर्ज करें।"
+
+msgid "The amount paid must be more than zero."
+msgstr "चुकाई गई राशि शून्य से अधिक होनी चाहिए।"
+
+msgid "The bill cannot be less than the %(paid)s already confirmed."
+msgstr "बिल पहले से पुष्ट किए गए %(paid)s से कम नहीं हो सकता।"
+
+msgid "The confirmation was undone. It stays in your history."
+msgstr "पुष्टि पूर्ववत कर दी गई। यह आपके इतिहास में बनी रहेगी।"
+
+msgid "The email, mobile number or password is incorrect."
+msgstr "ईमेल, मोबाइल नंबर या पासवर्ड गलत है।"
+
+msgid "The end date cannot be before the start date."
+msgstr "समाप्ति तिथि आरंभ तिथि से पहले नहीं हो सकती।"
+
+msgid "The installment amount must be more than zero."
+msgstr "किस्त की राशि शून्य से अधिक होनी चाहिए।"
+
+msgid "The payment date cannot be in the future."
+msgstr "भुगतान की तारीख भविष्य की नहीं हो सकती।"
+
 msgid "The two passwords do not match."
 msgstr "दोनों पासवर्ड मेल नहीं खाते।"
+
+msgid "Then repeat every (days)"
+msgstr "फिर हर (दिन) दोहराएँ"
+
+msgid "There are no scheduled payments right now."
+msgstr "अभी कोई निर्धारित भुगतान नहीं है।"
+
+msgid "These are local demo messages. Nothing was sent over the internet."
+msgstr "ये स्थानीय डेमो संदेश हैं। इंटरनेट पर कुछ भी नहीं भेजा गया।"
+
+msgid "These figures count scheduled installments only. They are not your outstanding loan balance."
+msgstr "ये आंकड़े केवल निर्धारित किस्तों को गिनते हैं। ये आपकी बकाया ऋण राशि नहीं हैं।"
+
+msgid "This amount is too large."
+msgstr "यह राशि बहुत बड़ी है।"
+
+msgid "This bill is ₹0, so nothing needs to be paid."
+msgstr "यह बिल ₹0 है, इसलिए कुछ भी चुकाने की आवश्यकता नहीं है।"
+
+msgid "This date is too far in the future."
+msgstr "यह तारीख बहुत दूर भविष्य की है।"
+
+msgid "This field is required."
+msgstr "यह फ़ील्ड आवश्यक है।"
+
+msgid "This form expired or cookies are blocked. Open a fresh page and try again. Make sure cookies are allowed for PFMS."
+msgstr "इस फ़ॉर्म की समय सीमा समाप्त हो गई है या कुकीज़ अवरुद्ध हैं। नया पेज खोलकर फिर कोशिश करें। PFMS के लिए कुकीज़ की अनुमति दें।"
+
+msgid "This form was already used. Please reload the page."
+msgstr "यह फ़ॉर्म पहले ही उपयोग हो चुका है। कृपया पेज फिर से लोड करें।"
+
+msgid "This is more than the remaining amount of %(remaining)s."
+msgstr "यह शेष %(remaining)s की राशि से अधिक है।"
+
+msgid "This month"
+msgstr "इस महीने"
+
+msgid "This payment has a fixed amount."
+msgstr "इस भुगतान की राशि निश्चित है।"
+
+msgid "This payment now uses your default reminder rules."
+msgstr "यह भुगतान अब आपके डिफ़ॉल्ट रिमाइंडर नियम उपयोग करता है।"
+
+msgid "This payment was already recorded."
+msgstr "यह भुगतान पहले ही दर्ज हो चुका है।"
+
+msgid "This payment was cancelled because the schedule changed. Its history is kept."
+msgstr "अनुसूची बदलने के कारण यह भुगतान रद्द कर दिया गया। इसका इतिहास बना रहेगा।"
+
+msgid "This payment was cancelled."
+msgstr "यह भुगतान रद्द कर दिया गया था।"
+
+msgid "This permanently deletes every payment, confirmation, reminder and notification. Your account stays. Download your data first if you may need it."
+msgstr "यह हर भुगतान, पुष्टि, रिमाइंडर और सूचना को स्थायी रूप से हटा देता है। आपका खाता बना रहेगा। ज़रूरत हो सकती है तो पहले अपना डेटा डाउनलोड कर लें।"
+
+msgid "This permanently deletes your account and all of your data. It cannot be undone."
+msgstr "यह आपके खाते और आपके सारे डेटा को स्थायी रूप से हटा देता है। इसे वापस नहीं किया जा सकता।"
+
+msgid "This plan is a reminder only. PFMS does not make payments. Tick each payment after you have paid it."
+msgstr "यह योजना केवल याद दिलाने के लिए है। PFMS भुगतान नहीं करता। भुगतान करने के बाद हर भुगतान पर निशान लगाएँ।"
+
+msgid "This reset link is invalid or has expired."
+msgstr "यह रीसेट लिंक अमान्य है या इसकी समय-सीमा समाप्त हो गई है।"
+
+msgid "Thu"
+msgstr "गुरु"
+
+msgid "To be confirmed"
+msgstr "पुष्टि बाकी"
+
+msgid "Tomorrow morning"
+msgstr "कल सुबह"
+
+msgid "Too many failed attempts. Please wait 15 minutes and try again."
+msgstr "बहुत अधिक असफल प्रयास। कृपया 15 मिनट प्रतीक्षा करें और फिर प्रयास करें।"
+
+msgid "Total confirmed this month"
+msgstr "इस महीने कुल पुष्टि किया गया"
+
+msgid "Total expected"
+msgstr "कुल अपेक्षित"
+
+msgid "Total payments"
+msgstr "कुल भुगतान"
+
+msgid "Total scheduled"
+msgstr "कुल निर्धारित"
+
+msgid "Tue"
+msgstr "मंगल"
+
+msgid "Type"
+msgstr "प्रकार"
+
+msgid "Type DELETE to confirm"
+msgstr "पुष्टि के लिए DELETE टाइप करें"
+
+msgid "Type the word DELETE exactly."
+msgstr "DELETE शब्द ठीक वैसे ही टाइप करें।"
+
+msgid "Undo"
+msgstr "पूर्ववत करें"
+
+msgid "Undo this confirmation? It will stay in your history as undone."
+msgstr "इस पुष्टि को पूर्ववत करें? यह इतिहास में “पूर्ववत” के रूप में बनी रहेगी।"
+
+msgid "Undone"
+msgstr "पूर्ववत किया गया"
+
+msgid "Upcoming"
+msgstr "आगामी"
+
+msgid "Update bill amount"
+msgstr "बिल राशि अपडेट करें"
+
+msgid "Use at least 8 characters. Avoid common or all-number passwords."
+msgstr "कम से कम 8 अक्षर उपयोग करें। आम या केवल अंकों वाले पासवर्ड से बचें।"
+
+msgid "Use at most 6 reminder days."
+msgstr "अधिकतम 6 रिमाइंडर दिन ही उपयोग करें।"
+
+msgid "Use default rules"
+msgstr "डिफ़ॉल्ट नियम उपयोग करें"
+
+msgid "Using default rules"
+msgstr "डिफ़ॉल्ट नियम उपयोग में हैं"
+
+msgid "Utility bill"
+msgstr "उपयोगिता बिल"
+
+msgid "View"
+msgstr "दृश्य"
+
+msgid "Wed"
+msgstr "बुध"
+
+msgid "Welcome back"
+msgstr "वापसी पर स्वागत है"
+
+msgid "Where to send reminders"
+msgstr "रिमाइंडर कहाँ भेजें"
+
+msgid "Year"
+msgstr "वर्ष"
+
+msgid "You can postpone reminders by up to 30 days."
+msgstr "आप रिमाइंडर को अधिकतम 30 दिनों तक टाल सकते हैं।"
+
+msgid "You can use either one to sign in. PFMS does not verify these details."
+msgstr "साइन इन के लिए आप इनमें से कोई भी एक उपयोग कर सकते हैं। PFMS इन विवरणों का सत्यापन नहीं करता।"
+
+msgid "You have confirmed %(p)s%% of this month's scheduled amount."
+msgstr "आपने इस महीने की निर्धारित राशि का %(p)s%% पुष्टि कर दिया है।"
+
+msgid "You need to arrange %(a)s in the next 30 days."
+msgstr "अगले 30 दिनों में आपको %(a)s जुटाने होंगे।"
+
+msgid "You need to arrange %(a)s in the next 7 days."
+msgstr "अगले 7 दिनों में आपको %(a)s जुटाने होंगे।"
+
+msgid "Your busiest day this month is %(d)s with %(a)s."
+msgstr "इस महीने का आपका सबसे व्यस्त दिन %(d)s है, कुल %(a)s के साथ।"
+
+msgid "Your current password"
+msgstr "आपका वर्तमान पासवर्ड"
+
+msgid "Your data"
+msgstr "आपका डेटा"
+
+msgid "Your largest payment this month is %(t)s (%(a)s)."
+msgstr "इस महीने का आपका सबसे बड़ा भुगतान %(t)s है (%(a)s)।"
+
+msgid "Your password has been changed."
+msgstr "आपका पासवर्ड बदल दिया गया है।"
+
+msgid "Your password has been updated. You can sign in now."
+msgstr "आपका पासवर्ड अपडेट हो गया है। अब आप साइन इन कर सकते हैं।"
+
+msgid "Your profile"
+msgstr "आपकी प्रोफ़ाइल"
+
+msgid "estimate was %(e)s"
+msgstr "अनुमान %(e)s था"
+
+msgid "includes %(e)s estimated"
+msgstr "%(e)s अनुमानित सहित"
+
+msgid "optional"
+msgstr "वैकल्पिक"
+
+msgid "per month"
+msgstr "प्रति माह"
+
+msgid "to be confirmed"
+msgstr "पुष्टि बाकी"

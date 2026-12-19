@@ -61,6 +61,7 @@ class Commitment(models.Model):
     debit_time = models.TimeField(null=True, blank=True)
     notes = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
+    is_sample = models.BooleanField(default=False)  # created by "Add sample data"
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -172,6 +173,7 @@ class PaymentOccurrence(models.Model):
     payment_method_snapshot = models.CharField(max_length=60, blank=True)
     debit_time_snapshot = models.TimeField(null=True, blank=True)
     snoozed_until = models.DateTimeField(null=True, blank=True)  # affects reminders only
+    snooze_count = models.PositiveSmallIntegerField(default=0)  # lets a reminder return after each snooze
     is_cancelled = models.BooleanField(default=False)
     cancelled_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)

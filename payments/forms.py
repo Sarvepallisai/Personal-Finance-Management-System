@@ -36,7 +36,7 @@ class CommitmentForm(PFFormMixin, forms.ModelForm):
             "installment_count", "end_date", "payment_method_nickname", "debit_time", "notes",
         ]
         labels = {
-            "title": _("Name"),
+            "title": _("Payment name"),
             "category": _("Type"),
             "frequency": _("How often"),
             "amount_type": _("Amount type"),
@@ -54,10 +54,12 @@ class CommitmentForm(PFFormMixin, forms.ModelForm):
             "amount": _("Enter 0 only if nothing is due."),
             "due_day": _("Leave blank to use the day of the first payment date."),
             "installment_count": _("Required for loans. For other payments, leave blank if it continues."),
+            "amount_type": _("Choose “Amount not known yet” for bills like credit cards. PFMS will never guess it."),
             "payment_method_nickname": _("A nickname only, like “Salary account”. Never type card numbers, PINs or OTPs."),
             "debit_time": _("Optional. The time you expect the money to leave."),
         }
         widgets = {
+            "title": forms.TextInput(attrs={"autocomplete": "off"}),
             "start_date": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
             "end_date": forms.DateInput(format="%Y-%m-%d", attrs={"type": "date"}),
             "debit_time": forms.TimeInput(format="%H:%M", attrs={"type": "time"}),
@@ -66,6 +68,12 @@ class CommitmentForm(PFFormMixin, forms.ModelForm):
             "installment_count": forms.NumberInput(attrs={"min": "1", "max": "600"}),
             "notes": forms.Textarea(attrs={"rows": 3}),
         }
+
+    def clean_notes(self):
+        value = (self.cleaned_data.get("notes") or "").strip()
+        if len(value) > 500:
+            raise forms.ValidationError(_("Notes can be at most 500 characters."))
+        return value
 
     def clean_payment_method_nickname(self):
         value = " ".join((self.cleaned_data.get("payment_method_nickname") or "").split())

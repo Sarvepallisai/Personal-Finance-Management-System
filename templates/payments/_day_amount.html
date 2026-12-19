@@ -1,0 +1,1 @@
+{% load i18n pf_extras %}{% if g.unknown_count %}{% if g.scheduled %}{{ g.scheduled|inr }} + {% endif %}{% trans "Amount pending" %}{% else %}{{ g.scheduled|inr }}{% endif %}

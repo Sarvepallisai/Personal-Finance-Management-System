@@ -1,0 +1,5 @@
+{% load i18n %}
+<div class="pf-actions">
+  <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'reports:print_plan' %}?month={{ month_date|date:'Y-m' }}" target="_blank" rel="noopener"><i class="bi bi-printer" aria-hidden="true"></i> {% trans "Print plan" %}</a>
+  <a class="btn pf-btn pf-btn-secondary pf-btn-inline" href="{% url 'reports:export_csv' 'payments' %}?month={{ month_date|date:'Y-m' }}"><i class="bi bi-download" aria-hidden="true"></i> {% trans "Download CSV" %}</a>
+</div>

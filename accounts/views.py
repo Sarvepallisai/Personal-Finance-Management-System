@@ -8,6 +8,8 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.decorators.debug import sensitive_post_parameters
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_http_methods
 from django.views.generic import TemplateView
 
@@ -47,6 +49,8 @@ def _sync_language(request, response, user):
         )
 
 
+@never_cache
+@ensure_csrf_cookie
 @sensitive_post_parameters()
 @require_http_methods(["GET", "POST"])
 def login_view(request):
@@ -62,6 +66,8 @@ def login_view(request):
     return render(request, "accounts/login.html", {"form": form, "next": next_value})
 
 
+@never_cache
+@ensure_csrf_cookie
 @sensitive_post_parameters()
 @require_http_methods(["GET", "POST"])
 def register_view(request):
@@ -84,6 +90,8 @@ def register_view(request):
 logout_view = auth_views.LogoutView.as_view()  # POST only (Django 5)
 
 
+@never_cache
+@ensure_csrf_cookie
 @sensitive_post_parameters()
 @require_http_methods(["GET", "POST"])
 def forgot_password(request):

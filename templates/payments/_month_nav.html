@@ -1,0 +1,17 @@
+{% load i18n %}
+<div class="pf-monthnav-wrap">
+  <div class="pf-monthnav">
+    <a class="pf-icon-btn" href="?{{ extra }}month={{ prev_month }}" aria-label="{% trans 'Previous month' %}"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
+    <strong aria-live="polite">{{ month_date|date:"F Y" }}</strong>
+    <a class="pf-icon-btn" href="?{{ extra }}month={{ next_month }}" aria-label="{% trans 'Next month' %}"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+    {% if not is_current %}<a class="pf-link-soft" href="?{{ extra }}">{% trans "This month" %}</a>{% endif %}
+  </div>
+  <form method="get" class="pf-picker" aria-label="{% trans 'Choose month and year' %}">
+    {% if hidden_view %}<input type="hidden" name="view" value="{{ hidden_view }}">{% endif %}
+    <label class="visually-hidden" for="pf-pick-m">{% trans "Month" %}</label>
+    <select id="pf-pick-m" name="m">{% for num, name in month_choices %}<option value="{{ num }}"{% if num == picked_month %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+    <label class="visually-hidden" for="pf-pick-y">{% trans "Year" %}</label>
+    <select id="pf-pick-y" name="y">{% for yr in year_choices %}<option value="{{ yr }}"{% if yr == picked_year %} selected{% endif %}>{{ yr }}</option>{% endfor %}</select>
+    <button type="submit" class="btn pf-btn pf-btn-secondary pf-btn-inline">{% trans "Go" %}</button>
+  </form>
+</div>
