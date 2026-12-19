@@ -26,8 +26,8 @@ You’ll need Git and Python 3.12 or 3.13. These steps use a fresh clone on macO
 ### 1. Install dependencies
 
 ```bash
-git clone https://github.com/Sarvepallisai/Personal-Finance-Management-System.git
-cd Personal-Finance-Management-System
+git clone https://github.com/Sarvepallisai/Personal_Finance_Management_System.git
+cd Personal_Finance_Management_System
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
